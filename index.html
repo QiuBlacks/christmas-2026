@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://qiublacks.github.io/christmas-2026/">
 <meta property="og:title" content="圣诞快乐 曼宝 · Rom & Jerry 的圣诞树">
 <meta property="og:description" content="2026.12.25 圣诞快乐呀！和猫咪 Rom、老鼠 Jerry 一起亲手装扮只属于你的圣诞树，拆开树下礼盒领取圣诞许愿券与专属拍立得合影。">
-<meta property="og:image" content="https://qiublacks.github.io/christmas-2026/assets/og-cover.jpg">
+<meta property="og:image" content="https://qiublacks.github.io/christmas-2026/assets/og-cover.jpg?v=3">
 <title>圣诞快乐 曼宝 · 2026.12.25</title>
 <style>
 :root{
@@ -147,20 +147,20 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 
 /* Central interactive stage */
 .stage{
-  position:relative;z-index:8;flex:1 1 auto;width:100%;max-width:680px;
+  position:relative;z-index:8;flex:1 1 0;width:100%;max-width:680px;
   display:flex;align-items:flex-end;justify-content:center;
-  padding:4px 10px 6px;min-height:0;
+  padding:14px 10px 6px;min-height:0;
 }
 
 .tree-zone{
   position:relative;
-  height:92%;max-height:520px;
-  aspect-ratio:730 / 1012;
+  height:100%;max-height:min(100%,510px);
+  aspect-ratio:730 / 1012;width:auto;
   max-width:min(68vw,390px);
   display:flex;align-items:flex-end;justify-content:center;
   transform-origin:center bottom;
 }
-#scene.lit .tree-zone{max-height:560px;max-width:min(72vw,410px)}
+#scene.lit .tree-zone{max-height:min(100%,560px);max-width:min(72vw,410px)}
 
 .tree-glow{
   position:absolute;inset:-8% -14% -4%;border-radius:50%;pointer-events:none;
@@ -178,7 +178,7 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 @keyframes glowBreath{0%,100%{transform:scale(1);opacity:.78}50%{transform:scale(1.045);opacity:.96}}
 
 .tree-img{
-  position:relative;z-index:2;width:100%;height:100%;object-fit:contain;
+  position:relative;z-index:2;display:block;width:100%;height:100%;max-height:100%;object-fit:contain;
   pointer-events:none;
   filter:drop-shadow(0 12px 24px rgba(10,8,34,.55)) brightness(.86) saturate(.94);
   transition:filter .9s ease;
@@ -402,7 +402,31 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
   padding:5px 2px 4px;border-radius:12px;
   background:rgba(255,248,236,.08);
   border:1.3px solid transparent;
+  cursor:grab;user-select:none;-webkit-user-select:none;
+  touch-action:pan-x;
   transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+@media(min-width:431px){.orn-item{touch-action:none}}
+.orn-item:active{cursor:grabbing}
+.orn-item.dragging-source{opacity:.5;transform:scale(.94)}
+.orn-drag-ghost{
+  position:fixed;left:0;top:0;z-index:9999;
+  width:54px;height:54px;pointer-events:none;
+  display:grid;place-items:center;
+  transform:translate(-50%,-50%) scale(1.16);
+  filter:drop-shadow(0 8px 16px rgba(10,6,30,.65));
+  transition:transform .12s ease,filter .12s ease;
+  will-change:left,top,transform;
+}
+.orn-drag-ghost.touch-lift{transform:translate(-50%,-95%) scale(1.2)}
+.orn-drag-ghost.over-tree{
+  transform:translate(-50%,-50%) scale(1.28);
+  filter:drop-shadow(0 0 12px rgba(255,232,160,.92)) drop-shadow(0 8px 18px rgba(10,6,30,.65));
+}
+.orn-drag-ghost.touch-lift.over-tree{transform:translate(-50%,-95%) scale(1.32)}
+.orn-drag-ghost svg{width:100%;height:100%}
+.tree-zone.drop-target .tree-img{
+  filter:drop-shadow(0 0 22px rgba(255,226,145,.55)) drop-shadow(0 12px 24px rgba(10,8,34,.55)) brightness(.96) saturate(1.04);
 }
 .orn-item svg{width:28px;height:28px}
 .orn-item span{
@@ -610,7 +634,7 @@ dialog::backdrop{
   .puff-btn{height:38px;font-size:15.5px}
 }
 @media(min-width:760px){
-  .tree-zone{max-height:560px}
+  .tree-zone{max-height:min(100%,540px)}
   .char-jerry{left:-22%;width:39%}
   .char-rom{right:-22%;width:40%}
 }
@@ -639,7 +663,7 @@ dialog::backdrop{
   <header class="header">
     <div class="date-line">2026.12.25</div>
     <h1 class="title">圣诞快乐 曼宝<span class="heart-dot">❤️</span></h1>
-    <p id="lead" class="lead">挑喜欢的挂件轻点树身，和 <strong>Rom &amp; Jerry</strong> 一起装扮吧</p>
+    <p id="lead" class="lead">把下方挂件<strong>拖到树上</strong>或轻点挂上（还能拖动微调、双击取下）</p>
   </header>
 
   <section class="stage" aria-label="圣诞树装扮舞台">
@@ -680,12 +704,12 @@ dialog::backdrop{
       <div id="cuddleHearts" class="cuddle-hearts" aria-hidden="true">❤️ ✨ ❤️</div>
 
       <div id="jerryChar" class="char char-jerry" role="button" tabindex="0" aria-label="和老鼠 Jerry 贴贴">
-        <img id="jerryImg" src="assets/jerry.webp" alt="圣诞装老鼠 Jerry">
+        <img id="jerryImg" src="assets/jerry.webp?v=3" alt="圣诞装老鼠 Jerry">
         <span class="char-tag">老鼠 Jerry</span>
       </div>
 
       <div id="romChar" class="char char-rom" role="button" tabindex="0" aria-label="和猫咪 Rom 贴贴">
-        <img id="romImg" src="assets/rom.webp" alt="圣诞装猫咪 Rom">
+        <img id="romImg" src="assets/rom.webp?v=3" alt="圣诞装猫咪 Rom">
         <span class="char-tag">猫咪 Rom</span>
       </div>
 
@@ -733,7 +757,7 @@ dialog::backdrop{
           </div>
         </button>
         <button id="openCouponBtn" class="k-card" type="button">
-          <img id="couponThumb" class="k-thumb coupon-thumb" src="assets/wish-coupon.png" loading="lazy" alt="曼宝的圣诞许愿券缩略图">
+          <img id="couponThumb" class="k-thumb coupon-thumb" src="assets/wish-coupon.png?v=3" loading="lazy" alt="曼宝的圣诞许愿券缩略图">
           <div class="k-meta">
             <strong>圣诞许愿券</strong>
             <span>任意心愿 × 1</span>
@@ -757,7 +781,7 @@ dialog::backdrop{
         <div class="letter-date">2026.12.25 · 圣诞夜专递</div>
       </div>
       <div class="stamp-wrap">
-        <img src="assets/stamp.webp" loading="lazy" alt="Jerry 和 Rom 圣诞邮票">
+        <img src="assets/stamp.webp?v=3" loading="lazy" alt="Jerry 和 Rom 圣诞邮票">
         <div class="postmark">12.25<br>圣诞快乐</div>
       </div>
     </div>
@@ -1361,18 +1385,166 @@ dialog::backdrop{
   let placed = []; // [{ uid, typeId, xPct, yPct, el }]
   let uidSeq = 1;
 
+  // Smart open-spot finder so tapping any tray ornament hangs it immediately without piling up
+  const TREE_SLOTS = [
+    [45, 28], [56, 33], [38, 43], [52, 46], [64, 46],
+    [31, 58], [46, 60], [60, 59], [71, 61],
+    [25, 72], [39, 73], [53, 74], [67, 73], [77, 75],
+    [49, 22], [35, 51], [63, 52], [43, 67], [58, 68], [32, 66]
+  ];
+  function findOpenTreeSpot() {
+    let best = null, bestDist = -1;
+    for (const [sx, sy] of TREE_SLOTS) {
+      let minD = 999;
+      for (const p of placed) {
+        const d = Math.hypot(p.xPct - sx, p.yPct - sy);
+        if (d < minD) minD = d;
+      }
+      const score = minD + Math.random() * 2.5;
+      if (score > bestDist) { bestDist = score; best = [sx, sy]; }
+    }
+    const [bx, by] = best || [50, 50];
+    return [bx + (Math.random() - 0.5) * 4, by + (Math.random() - 0.5) * 3];
+  }
+
   function buildTray() {
     const tray = $('ornTray');
+    const selectTrayItem = (id) => {
+      selectedType = id;
+      tray.querySelectorAll('.orn-item').forEach(b => b.classList.toggle('selected', b.dataset.id === id));
+    };
+
+    const isPointOverTree = (cx, cy, pad = 22) => {
+      const r = ornamentsLayer.getBoundingClientRect();
+      return cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
+    };
+
     ORNAMENT_TYPES.forEach((t, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'orn-item' + (idx === 0 ? ' selected' : '');
       btn.dataset.id = t.id;
       btn.innerHTML = `${t.svg}<span>${t.name}</span>`;
-      btn.addEventListener('click', () => {
-        selectedType = t.id;
-        tray.querySelectorAll('.orn-item').forEach(b => b.classList.toggle('selected', b.dataset.id === t.id));
+
+      let activePointerId = null;
+      let startX = 0, startY = 0;
+      let mode = 'idle'; // 'pending' | 'drag' | 'scroll'
+      let isTouch = false;
+      let ghost = null;
+      let suppressNextClick = false;
+
+      const updateGhost = (cx, cy) => {
+        if (!ghost) return;
+        ghost.style.left = cx + 'px';
+        ghost.style.top = cy + 'px';
+        const targetY = isTouch ? cy - 24 : cy;
+        const over = isPointOverTree(cx, targetY, 22);
+        ghost.classList.toggle('over-tree', over);
+        treeZone.classList.toggle('drop-target', over);
+      };
+
+      const cleanupDrag = () => {
+        if (ghost) { ghost.remove(); ghost = null; }
+        btn.classList.remove('dragging-source');
+        treeZone.classList.remove('drop-target');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onCancel);
+        activePointerId = null;
+        mode = 'idle';
+      };
+
+      const onMove = (e) => {
+        if (e.pointerId !== activePointerId) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const dist = Math.hypot(dx, dy);
+
+        if (mode === 'pending') {
+          if (dist < 7) return;
+          const trayScrollable = tray.scrollWidth > tray.clientWidth + 2;
+          const wantDrag = !isTouch
+            || !trayScrollable
+            || (dy < -5 && Math.abs(dy) >= Math.abs(dx) * 0.6);
+          if (!wantDrag) {
+            mode = 'scroll';
+            cleanupDrag();
+            return;
+          }
+          mode = 'drag';
+          suppressNextClick = true;
+          selectTrayItem(t.id);
+          btn.classList.add('dragging-source');
+          ghost = document.createElement('div');
+          ghost.className = 'orn-drag-ghost' + (isTouch ? ' touch-lift' : '');
+          ghost.innerHTML = t.svg;
+          document.body.appendChild(ghost);
+        }
+
+        if (mode === 'drag') {
+          if (e.cancelable) e.preventDefault();
+          updateGhost(e.clientX, e.clientY);
+        }
+      };
+
+      const onUp = (e) => {
+        if (e.pointerId !== activePointerId) return;
+        const curMode = mode;
+        const cx = e.clientX;
+        const cy = isTouch ? e.clientY - 24 : e.clientY;
+        cleanupDrag();
+        setTimeout(() => { suppressNextClick = false; }, 0);
+
+        if (scene.classList.contains('lit')) return;
+
+        if (curMode === 'drag') {
+          const panelRect = $('diyPanel').getBoundingClientRect();
+          const droppedBackOnPanel = e.clientY >= panelRect.top + 8;
+          if (!droppedBackOnPanel && isPointOverTree(cx, cy, 28)) {
+            const rect = ornamentsLayer.getBoundingClientRect();
+            const xPct = ((cx - rect.left) / rect.width) * 100;
+            const yPct = ((cy - rect.top) / rect.height) * 100;
+            addOrnament(t.id, xPct, yPct, false);
+          }
+        } else if (curMode === 'pending') {
+          suppressNextClick = true;
+          selectTrayItem(t.id);
+          const [sx, sy] = findOpenTreeSpot();
+          addOrnament(t.id, sx, sy, false);
+        }
+      };
+
+      const onCancel = (e) => {
+        if (e.pointerId !== activePointerId) return;
+        cleanupDrag();
+        setTimeout(() => { suppressNextClick = false; }, 0);
+      };
+
+      btn.addEventListener('dragstart', (e) => e.preventDefault());
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        if (scene.classList.contains('lit')) return;
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+        mode = 'pending';
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onCancel);
       });
+
+      // Fallback for keyboard activation (Enter / Space)
+      btn.addEventListener('click', () => {
+        if (suppressNextClick) { suppressNextClick = false; return; }
+        selectTrayItem(t.id);
+        if (!scene.classList.contains('lit')) {
+          const [sx, sy] = findOpenTreeSpot();
+          addOrnament(t.id, sx, sy, false);
+        }
+      });
+
       tray.appendChild(btn);
     });
   }
