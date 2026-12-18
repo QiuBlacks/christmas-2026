@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1e1c4a">
+<meta name="description" content="2026.12.25 圣诞快乐呀！和猫咪 Rom、老鼠 Jerry 一起亲手装扮只属于曼宝的圣诞树吧。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qiublacks.github.io/christmas-2026/">
+<meta property="og:title" content="圣诞快乐 曼宝 · Rom & Jerry 的圣诞树">
+<meta property="og:description" content="2026.12.25 圣诞快乐呀！和猫咪 Rom、老鼠 Jerry 一起亲手装扮只属于你的圣诞树，拆开树下礼盒领取圣诞许愿券与专属拍立得合影。">
+<meta property="og:image" content="https://qiublacks.github.io/christmas-2026/assets/og-cover.jpg">
+<title>圣诞快乐 曼宝 · 2026.12.25</title>
+<style>
+:root{
+  --ink:#fff7e8;
+  --cream:#fff8eb;
+  --gold:#ffd88a;
+  --rose:#ff9eb4;
+  --berry:#8e2c46;
+  --glass:rgba(28,23,62,.58);
+  --glass-border:rgba(255,240,214,.28);
+  --font-hand:"LXGW WenKai","Kaiti SC","STKaiti","BiauKai","Songti SC","PingFang SC","Hiragino Sans GB",serif;
+  --font-ui:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#191742;color:var(--ink);
+  font-family:var(--font-hand);
+  touch-action:manipulation;
+  user-select:none;-webkit-user-select:none;
+}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+
+/* Fullscreen storybook winter scene */
+#scene{
+  position:relative;width:100%;height:100dvh;height:100vh;height:100dvh;
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;
+  background:#1a1845 url("assets/bg-tall.webp") center bottom/cover no-repeat;
+}
+@media(min-aspect-ratio:1/1){
+  #scene{background-image:url("assets/bg-wide.webp")}
+}
+#scene::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 50% 44%,rgba(255,214,158,.08) 0%,rgba(20,16,52,.22) 68%,rgba(14,12,38,.48) 100%);
+  transition:opacity .8s ease;
+}
+#scene.lit::before{
+  background:radial-gradient(ellipse at 50% 44%,rgba(255,216,138,.18) 0%,rgba(24,18,58,.12) 64%,rgba(14,12,38,.36) 100%);
+}
+
+#snowCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:4;
+}
+
+/* Top corner controls */
+.top-left{
+  position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;
+  z-index:20;display:flex;gap:8px;align-items:center;
+}
+.top-pill{
+  display:none;align-items:center;gap:5px;
+  padding:7px 13px;border-radius:999px;
+  font-family:var(--font-ui);font-size:12.5px;letter-spacing:.04em;
+  color:#fff6e5;background:rgba(32,27,72,.66);
+  border:1px solid rgba(255,238,208,.36);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 4px 14px rgba(10,7,32,.35);
+  transition:transform .18s ease,background .2s ease;
+}
+.top-pill:active{transform:scale(.95)}
+#scene.lit .top-pill.show-lit{display:inline-flex}
+#scene.answered .top-pill.show-ans{display:inline-flex}
+
+.music-btn{
+  position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;z-index:20;
+  width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(32,27,72,.62);
+  border:1.3px solid rgba(255,238,208,.45);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 4px 14px rgba(10,7,32,.35);
+  color:#fff5df;transition:transform .2s ease,box-shadow .3s ease,background .3s ease;
+}
+.music-btn:active{transform:scale(.92)}
+.music-btn svg{width:20px;height:20px}
+.music-btn[aria-pressed="true"]{
+  background:linear-gradient(145deg,rgba(255,158,180,.52),rgba(130,96,214,.62));
+  border-color:#ffe5b5;
+  box-shadow:0 0 18px rgba(255,180,196,.55),0 4px 14px rgba(10,7,32,.35);
+}
+.music-btn[aria-pressed="true"] .slash{opacity:0}
+.music-btn[aria-pressed="true"] .note{animation:noteBob 2.2s ease-in-out infinite}
+@keyframes noteBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-1.5px) rotate(-6deg)}}
+
+/* Header typography */
+.header{
+  position:relative;z-index:10;text-align:center;
+  padding:max(16px,calc(env(safe-area-inset-top) + 8px)) 16px 0;
+  pointer-events:none;flex:0 0 auto;width:100%;max-width:560px;
+}
+.date-line{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-ui);font-size:clamp(12px,3.2vw,14px);
+  font-weight:600;letter-spacing:.22em;color:#ffe6b2;
+  text-shadow:0 2px 10px rgba(14,10,40,.7);
+}
+.date-line::before,.date-line::after{
+  content:"";width:28px;height:1px;
+  background:linear-gradient(90deg,transparent,#ffe4a8,transparent);
+}
+.title{
+  position:relative;display:inline-block;margin-top:4px;padding-bottom:6px;
+  font-size:clamp(26px,7.2vw,42px);
+  font-weight:700;letter-spacing:.08em;line-height:1.18;
+  color:#fff8e8;
+  text-shadow:
+    0 2px 0 #d98d8b,
+    0 4px 0 rgba(124,49,78,.62),
+    0 8px 22px rgba(18,12,48,.72),
+    0 0 24px rgba(255,214,150,.38);
+}
+.title::after{
+  content:"";position:absolute;left:10%;right:16%;bottom:0;height:4px;border-radius:99px;
+  background:linear-gradient(90deg,transparent 0%,#ffd996 25%,#fff4d2 50%,#ffd996 75%,transparent 100%);
+  box-shadow:0 0 10px rgba(255,216,138,.6);
+}
+.title .heart-dot{
+  display:inline-block;font-size:.76em;vertical-align:.06em;margin-left:2px;
+  filter:drop-shadow(0 2px 6px rgba(255,112,148,.6));
+  animation:heartBeat 2.6s ease-in-out infinite;
+}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+
+.lead{
+  margin:5px auto 0;max-width:92%;
+  font-size:clamp(13.5px,3.6vw,16px);line-height:1.45;
+  color:#fff5e6;letter-spacing:.04em;
+  text-shadow:0 2px 10px rgba(12,9,36,.88);
+  min-height:1.5em;
+  transition:opacity .25s ease;
+}
+.lead strong{color:#ffe09c;font-weight:600}
+
+/* Central interactive stage */
+.stage{
+  position:relative;z-index:8;flex:1 1 auto;width:100%;max-width:680px;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:4px 10px 6px;min-height:0;
+}
+
+.tree-zone{
+  position:relative;
+  height:92%;max-height:520px;
+  aspect-ratio:730 / 1012;
+  max-width:min(68vw,390px);
+  display:flex;align-items:flex-end;justify-content:center;
+  transform-origin:center bottom;
+}
+#scene.lit .tree-zone{max-height:560px;max-width:min(72vw,410px)}
+
+.tree-glow{
+  position:absolute;inset:-8% -14% -4%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 52%,rgba(255,216,138,.44) 0%,rgba(255,168,190,.16) 44%,transparent 72%);
+  opacity:.18;transition:opacity 1s ease,background .7s ease;
+  filter:blur(12px);
+}
+#scene.lit .tree-glow{opacity:.88;animation:glowBreath 4s ease-in-out infinite}
+#scene[data-theme="berry"] .tree-glow{
+  background:radial-gradient(ellipse at 50% 52%,rgba(255,152,186,.48) 0%,rgba(255,204,132,.18) 44%,transparent 72%);
+}
+#scene[data-theme="frost"] .tree-glow{
+  background:radial-gradient(ellipse at 50% 52%,rgba(165,228,255,.46) 0%,rgba(202,196,255,.18) 44%,transparent 72%);
+}
+@keyframes glowBreath{0%,100%{transform:scale(1);opacity:.78}50%{transform:scale(1.045);opacity:.96}}
+
+.tree-img{
+  position:relative;z-index:2;width:100%;height:100%;object-fit:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 12px 24px rgba(10,8,34,.55)) brightness(.86) saturate(.94);
+  transition:filter .9s ease;
+}
+#scene.lit .tree-img{
+  filter:drop-shadow(0 12px 28px rgba(10,8,34,.52)) drop-shadow(0 0 18px rgba(255,216,138,.28)) brightness(1.04) saturate(1.06);
+}
+
+/* String lights SVG layer */
+.lights-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:3;pointer-events:none;overflow:visible;
+}
+.wire{fill:none;stroke:rgba(255,232,186,.26);stroke-width:1.4;stroke-linecap:round;transition:stroke .6s ease}
+#scene.lit .wire{stroke:rgba(255,232,186,.52)}
+.bulb{opacity:.22;transform-box:fill-box;transform-origin:center;transition:opacity .55s ease,transform .55s ease}
+.bulb.on{opacity:.95;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{
+  0%,100%{opacity:.78;transform:scale(.92)}
+  50%{opacity:1;transform:scale(1.16)}
+}
+
+/* Top star */
+.top-star{
+  position:absolute;top:-5.5%;left:50%;transform:translateX(-50%);
+  width:18%;aspect-ratio:1;z-index:9;
+  display:grid;place-items:center;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.top-star:active{transform:translateX(-50%) scale(.9)}
+.top-star svg{width:100%;height:100%;overflow:visible}
+.top-star .star-rays{opacity:0;transform-origin:50px 50px;transition:opacity .7s ease}
+.top-star .star-body{opacity:.42;filter:drop-shadow(0 0 6px rgba(255,226,142,.35));transition:opacity .6s ease,filter .6s ease}
+.top-star.ready .star-body{opacity:.72;animation:starInvite 2s ease-in-out infinite}
+#scene.lit .top-star .star-body{
+  opacity:1;animation:none;
+  filter:drop-shadow(0 0 14px rgba(255,226,120,.95)) drop-shadow(0 0 28px rgba(255,180,96,.72));
+}
+#scene.lit .top-star .star-rays{opacity:.95;animation:raySpin 14s linear infinite}
+@keyframes starInvite{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes raySpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Interactive ornament placement canvas */
+.ornaments-layer{
+  position:absolute;inset:0;z-index:6;
+  cursor:crosshair;
+}
+#scene.lit .ornaments-layer{cursor:pointer}
+
+.orn{
+  position:absolute;width:13.2%;aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  display:grid;place-items:center;
+  cursor:grab;touch-action:none;
+  filter:drop-shadow(0 3px 5px rgba(14,10,36,.52));
+  animation:ornPop .38s cubic-bezier(.34,1.56,.64,1);
+  z-index:2;
+}
+.orn:active{cursor:grabbing}
+.orn.dragging{z-index:20;transform:translate(-50%,-50%) scale(1.22);filter:drop-shadow(0 8px 14px rgba(10,6,30,.68))}
+.orn.jingle{animation:ornSwing .56s ease}
+.orn svg{width:100%;height:100%;pointer-events:none}
+@keyframes ornPop{
+  0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}
+  70%{transform:translate(-50%,-50%) scale(1.14) rotate(5deg);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
+}
+@keyframes ornSwing{
+  0%{transform:translate(-50%,-50%) rotate(0deg)}
+  25%{transform:translate(-50%,-50%) rotate(15deg) scale(1.1)}
+  55%{transform:translate(-50%,-50%) rotate(-12deg) scale(1.06)}
+  80%{transform:translate(-50%,-50%) rotate(6deg)}
+  100%{transform:translate(-50%,-50%) rotate(0deg)}
+}
+
+/* Rom (Cat) & Jerry (Mouse) + Gift Box around base */
+.char{
+  position:absolute;bottom:-1%;z-index:8;
+  pointer-events:auto;cursor:pointer;
+  transition:transform .38s cubic-bezier(.34,1.56,.64,1);
+}
+.char img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(12,8,34,.52))}
+.char-rom{
+  left:-18%;width:41%;
+  animation:plushFloat 4.2s ease-in-out infinite;
+}
+.char-jerry{
+  right:-18%;width:38%;
+  animation:plushFloat 4.2s ease-in-out -2.1s infinite;
+}
+@keyframes plushFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tree-zone.cuddling .char-rom{transform:translate(16%,-6px) rotate(6deg) scale(1.05)}
+.tree-zone.cuddling .char-jerry{transform:translate(-16%,-6px) rotate(-6deg) scale(1.05)}
+
+.char-tag{
+  position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  padding:2px 8px;border-radius:99px;white-space:nowrap;
+  font-family:var(--font-ui);font-size:10.5px;letter-spacing:.05em;
+  color:#fff8e8;background:rgba(28,22,58,.68);
+  border:1px solid rgba(255,234,198,.32);
+  opacity:.88;pointer-events:none;
+}
+
+.cuddle-hearts{
+  position:absolute;left:50%;bottom:24%;transform:translateX(-50%);
+  z-index:12;pointer-events:none;opacity:0;
+  font-size:22px;white-space:nowrap;
+  text-shadow:0 2px 12px rgba(255,112,150,.85);
+}
+.tree-zone.cuddling .cuddle-hearts{animation:floatHearts 1.3s ease-out forwards}
+@keyframes floatHearts{
+  0%{opacity:0;transform:translate(-50%,8px) scale(.7)}
+  25%{opacity:1;transform:translate(-50%,-12px) scale(1.12)}
+  100%{opacity:0;transform:translate(-50%,-48px) scale(.95)}
+}
+
+/* Under-tree gift box */
+.gift-btn{
+  position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);
+  width:25%;z-index:9;padding:0;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .5s ease;
+}
+.gift-btn img{
+  display:block;width:100%;height:auto;pointer-events:none;
+  filter:drop-shadow(0 6px 12px rgba(10,7,30,.58));
+}
+.gift-btn:active{transform:translateX(-50%) scale(.92)}
+#scene.lit .gift-btn{
+  animation:giftBounce 2.1s ease-in-out infinite;
+}
+#scene.lit .gift-btn img{
+  filter:drop-shadow(0 6px 14px rgba(10,7,30,.55)) drop-shadow(0 0 16px rgba(255,212,128,.75));
+}
+#scene.answered .gift-btn{animation:none}
+.gift-badge{
+  position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+  white-space:nowrap;padding:3px 10px;border-radius:99px;
+  font-family:var(--font-ui);font-size:11px;font-weight:600;
+  color:#7a223a;background:linear-gradient(180deg,#fff6df,#ffd8a6);
+  box-shadow:0 4px 12px rgba(16,10,42,.45);
+  opacity:0;pointer-events:none;transition:opacity .4s ease;
+}
+#scene.lit:not(.answered) .gift-badge{opacity:1}
+@keyframes giftBounce{
+  0%,100%{transform:translateX(-50%) translateY(0) rotate(0deg)}
+  35%{transform:translateX(-50%) translateY(-6px) rotate(-3deg)}
+  60%{transform:translateX(-50%) translateY(-3px) rotate(3deg)}
+}
+
+/* Floating whisper bubble */
+.whisper-toast{
+  position:absolute;left:50%;top:10%;transform:translate(-50%,8px);
+  z-index:16;max-width:86%;padding:7px 14px;border-radius:999px;
+  background:rgba(36,27,78,.82);color:#fff6e2;
+  border:1px solid rgba(255,228,176,.46);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-size:13.5px;letter-spacing:.04em;text-align:center;
+  box-shadow:0 6px 20px rgba(10,6,32,.48);
+  opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;
+}
+.whisper-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Bottom control dock */
+.dock{
+  position:relative;z-index:15;flex:0 0 auto;
+  width:min(540px,96vw);
+  padding:8px 10px max(12px,env(safe-area-inset-bottom));
+}
+
+/* Mode 1: DIY tray */
+.diy-panel{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;padding:9px 10px 10px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 10px 28px rgba(10,7,32,.48);
+}
+#scene.lit .diy-panel{display:none}
+
+.diy-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-bottom:8px;flex-wrap:wrap;
+}
+.theme-dots{display:flex;align-items:center;gap:6px}
+.theme-dot{
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);
+  transition:transform .2s ease,border-color .2s ease;
+}
+.theme-dot[data-t="warm"]{background:radial-gradient(circle at 35% 35%,#fff9db,#ffc668)}
+.theme-dot[data-t="berry"]{background:radial-gradient(circle at 35% 35%,#ffe3ec,#ff789e)}
+.theme-dot[data-t="frost"]{background:radial-gradient(circle at 35% 35%,#f2fbff,#8edcff)}
+.theme-dot.active{border-color:#fff;transform:scale(1.14);box-shadow:0 0 10px rgba(255,232,175,.8)}
+
+.mini-actions{display:flex;align-items:center;gap:5px}
+.mini-btn{
+  padding:4px 9px;border-radius:99px;
+  font-family:var(--font-ui);font-size:11.5px;color:#fff4df;
+  background:rgba(255,244,224,.13);border:1px solid rgba(255,240,214,.24);
+  transition:background .18s ease,transform .15s ease;
+}
+.mini-btn:active{transform:scale(.94);background:rgba(255,244,224,.24)}
+.count-chip{
+  font-family:var(--font-ui);font-size:11px;color:#ffdca0;padding:0 4px;
+}
+
+.orn-tray{
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;
+  margin-bottom:9px;
+}
+@media(max-width:430px){
+  .orn-tray{
+    display:flex;overflow-x:auto;gap:6px;padding-bottom:2px;
+    scrollbar-width:none;
+  }
+  .orn-tray::-webkit-scrollbar{display:none}
+  .orn-item{flex:0 0 54px}
+}
+.orn-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:5px 2px 4px;border-radius:12px;
+  background:rgba(255,248,236,.08);
+  border:1.3px solid transparent;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+.orn-item svg{width:28px;height:28px}
+.orn-item span{
+  font-family:var(--font-ui);font-size:10px;color:#f7e9d4;
+  white-space:nowrap;line-height:1.1;
+}
+.orn-item.selected{
+  background:rgba(255,216,138,.22);
+  border-color:#ffd88a;transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(255,204,112,.25);
+}
+
+/* Primary puff pill button (matching new-year-2027) */
+.puff-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:44px;border-radius:999px;
+  font-size:17px;font-weight:700;letter-spacing:.08em;
+  color:#7a223b;
+  background:linear-gradient(180deg,#ffe5dc 0%,#ffb7c2 55%,#f69aae 100%);
+  border:1.5px dashed rgba(255,250,240,.85);
+  box-shadow:
+    inset 0 2px 2px rgba(255,250,238,.78),
+    inset 0 -4px 6px rgba(226,112,136,.38),
+    0 3px 0 #d9778b,
+    0 6px 18px rgba(18,10,42,.5);
+  transition:transform .18s ease,filter .2s ease;
+}
+.puff-btn:active{transform:translateY(2px) scale(.98)}
+.puff-btn.glow{animation:pulseGlow 2.8s ease-in-out infinite}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:inset 0 2px 2px rgba(255,250,238,.78),inset 0 -4px 6px rgba(226,112,136,.38),0 3px 0 #d9778b,0 6px 18px rgba(18,10,42,.5),0 0 18px rgba(255,180,196,.42)}
+  50%{box-shadow:inset 0 2px 2px rgba(255,250,238,.92),inset 0 -4px 6px rgba(226,112,136,.38),0 3px 0 #d9778b,0 8px 22px rgba(18,10,42,.52),0 0 34px rgba(255,212,162,.82)}
+}
+
+/* Mode 2: Lit prompt */
+.lit-panel{
+  display:none;flex-direction:column;align-items:center;gap:7px;
+  padding:4px 8px 4px;
+}
+#scene.lit:not(.answered) .lit-panel{display:flex}
+.lit-panel .puff-btn{max-width:290px;height:48px;font-size:18px}
+.lit-hint{
+  font-family:var(--font-ui);font-size:12px;color:rgba(255,244,224,.84);
+  text-shadow:0 2px 8px rgba(12,8,34,.85);letter-spacing:.04em;
+}
+
+/* Mode 3: Dual Keepsakes dock */
+.keepsake-panel{
+  display:none;flex-direction:column;align-items:center;gap:8px;
+}
+#scene.answered .keepsake-panel{display:flex}
+.keepsake-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;
+}
+.k-card{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:16px;
+  background:rgba(34,27,76,.74);
+  border:1.3px solid rgba(255,232,190,.42);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 22px rgba(10,6,34,.48);
+  text-align:left;transition:transform .2s ease,border-color .2s ease;
+}
+.k-card:active{transform:scale(.96)}
+.k-card:hover{border-color:#ffd88a}
+.k-thumb{
+  width:46px;height:46px;border-radius:9px;object-fit:cover;flex:0 0 46px;
+  background:#fff6e6;border:1px solid rgba(255,244,224,.6);
+}
+.k-thumb.coupon-thumb{object-fit:contain;padding:2px;background:#fff4e8}
+.k-meta strong{display:block;font-size:14px;color:#fff6e4;letter-spacing:.04em;line-height:1.25}
+.k-meta span{display:block;margin-top:2px;font-family:var(--font-ui);font-size:11px;color:#ffdca2}
+.keepsake-tip{
+  font-family:var(--font-ui);font-size:11.5px;color:rgba(255,242,216,.84);
+  text-shadow:0 2px 8px rgba(12,8,36,.85);
+}
+
+/* Dialogs */
+dialog{
+  margin:auto;padding:0;border:0;background:transparent;
+  max-width:none;max-height:none;overflow:visible;color:#5a2638;
+}
+dialog::backdrop{
+  background:rgba(16,12,42,.74);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+}
+
+/* Letter Dialog */
+.letter-sheet{
+  position:relative;width:min(440px,91vw);max-height:84dvh;overflow-y:auto;
+  border-radius:22px;padding:24px 22px 22px;
+  background:linear-gradient(180deg,#fffaf0 0%,#fff2e3 100%);
+  box-shadow:0 22px 54px rgba(8,5,28,.65),inset 0 0 0 2px #f4d3c5;
+}
+.letter-sheet::before{
+  content:"";position:absolute;inset:9px;border-radius:15px;pointer-events:none;
+  border:1.4px dashed rgba(212,114,132,.46);
+}
+.dlg-close{
+  position:absolute;top:12px;right:12px;z-index:5;
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  color:#8f3d52;background:rgba(246,204,200,.42);
+}
+.dlg-close svg{width:16px;height:16px}
+.letter-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding-right:26px;
+}
+.letter-to{font-size:19px;font-weight:700;color:#7e233d;letter-spacing:.04em;line-height:1.35}
+.letter-date{font-family:var(--font-ui);font-size:11.5px;color:#a56572;margin-top:4px;letter-spacing:.1em}
+.stamp-wrap{
+  position:relative;width:74px;flex:0 0 74px;transform:rotate(4deg);
+}
+.stamp-wrap img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 6px rgba(90,34,54,.2))}
+.postmark{
+  position:absolute;left:-26px;bottom:-6px;
+  width:52px;height:52px;border-radius:50%;
+  border:1.4px solid rgba(162,58,82,.52);
+  display:grid;place-items:center;text-align:center;
+  font-family:var(--font-ui);font-size:8.5px;font-weight:700;line-height:1.15;
+  color:rgba(162,58,82,.68);transform:rotate(-16deg);pointer-events:none;
+}
+.letter-body{font-size:15.5px;line-height:1.82;color:#5d2a3a;letter-spacing:.03em}
+.letter-body p+p{margin-top:11px}
+.letter-ps{
+  margin-top:14px;padding:9px 12px;border-radius:12px;
+  background:rgba(246,192,196,.24);border-left:3px solid #df788e;
+  font-size:13.5px;line-height:1.62;color:#82384c;
+}
+.letter-sign{
+  margin-top:14px;text-align:right;font-size:15px;color:#7e233d;font-weight:700;
+}
+.letter-sign small{display:block;font-weight:400;font-size:12px;color:#9c5868;margin-top:2px}
+.letter-actions{
+  margin-top:18px;display:grid;grid-template-columns:1fr 1.25fr;gap:10px;
+}
+.ans-btn{
+  height:42px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.04em;
+  transition:transform .16s ease;
+}
+.ans-btn:active{transform:scale(.96)}
+.ans-soft{
+  color:#852d44;background:#fae0df;border:1.3px solid #e7a5af;
+}
+.ans-sweet{
+  color:#fffaf0;
+  background:linear-gradient(180deg,#f07e96 0%,#d75473 100%);
+  box-shadow:0 6px 16px rgba(206,72,106,.38);
+}
+
+/* Keepsake Preview Modal (WeChat-friendly long-press save, zero page jump) */
+.k-modal-box{
+  position:relative;width:min(460px,93vw);
+  display:flex;flex-direction:column;align-items:center;
+  padding:44px 4px 8px;text-align:center;
+}
+.k-modal-close{
+  position:absolute;top:0;right:4px;
+  width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;
+  color:#fff6e2;background:rgba(44,38,94,.78);
+  border:1.3px solid rgba(255,238,208,.56);
+}
+.k-modal-close svg{width:18px;height:18px}
+.k-tabs{
+  display:inline-flex;gap:6px;padding:4px;border-radius:999px;
+  background:rgba(32,27,72,.76);border:1px solid rgba(255,236,204,.32);
+  margin-bottom:12px;
+}
+.k-tab{
+  padding:6px 14px;border-radius:999px;
+  font-family:var(--font-ui);font-size:12.5px;color:#f5e4c8;
+  transition:background .2s ease,color .2s ease;
+}
+.k-tab.active{background:linear-gradient(180deg,#ffe4c8,#ffb9c4);color:#7a223b;font-weight:700}
+
+.k-preview-img{
+  display:block;max-width:100%;max-height:64dvh;width:auto;height:auto;
+  border-radius:14px;
+  pointer-events:auto;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;
+  filter:drop-shadow(0 14px 32px rgba(8,5,28,.72));
+}
+.k-modal-tip{
+  margin-top:12px;color:#fff7e4;font-size:14.5px;letter-spacing:.05em;
+  text-shadow:0 2px 10px rgba(10,6,34,.9);
+}
+.k-modal-actions{
+  margin-top:10px;display:flex;gap:10px;justify-content:center;
+}
+.k-save-btn{
+  padding:8px 18px;border-radius:999px;
+  font-family:var(--font-ui);font-size:13px;font-weight:600;
+  color:#7a223b;background:linear-gradient(180deg,#ffeed8,#ffc2cc);
+  box-shadow:0 4px 14px rgba(12,8,34,.45);
+}
+
+/* Compact short mobile screen tweaks */
+@media(max-height:700px){
+  .header{padding-top:max(10px,env(safe-area-inset-top))}
+  .title{font-size:clamp(22px,6.4vw,32px)}
+  .lead{font-size:12.5px;margin-top:2px}
+  .diy-panel{padding:7px 8px 8px}
+  .orn-item svg{width:24px;height:24px}
+  .puff-btn{height:38px;font-size:15.5px}
+}
+@media(min-width:760px){
+  .tree-zone{max-height:560px}
+  .char-rom{left:-22%;width:40%}
+  .char-jerry{right:-22%;width:37%}
+}
+</style>
+</head>
+<body>
+<main id="scene" data-theme="warm">
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <div class="top-left">
+    <button id="backDiyBtn" class="top-pill show-lit" type="button">✨ 继续装扮</button>
+    <button id="reReadBtn" class="top-pill show-ans" type="button">💌 再读信</button>
+  </div>
+
+  <button id="music" class="music-btn" type="button" aria-label="播放或暂停圣诞八音盒" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="note">
+        <path d="M9 17.5V6.5l10-2v11"/>
+        <circle cx="6.5" cy="17.5" r="2.5"/>
+        <circle cx="16.5" cy="15.5" r="2.5"/>
+      </g>
+      <path class="slash" d="M4 4l16 16" stroke-width="2"/>
+    </svg>
+  </button>
+
+  <header class="header">
+    <div class="date-line">2026.12.25</div>
+    <h1 class="title">圣诞快乐 曼宝<span class="heart-dot">❤️</span></h1>
+    <p id="lead" class="lead">挑喜欢的挂件轻点树身，和 <strong>Rom &amp; Jerry</strong> 一起装扮吧</p>
+  </header>
+
+  <section class="stage" aria-label="圣诞树装扮舞台">
+    <div id="whisperToast" class="whisper-toast" role="status" aria-live="polite"></div>
+
+    <div id="treeZone" class="tree-zone">
+      <div class="tree-glow" aria-hidden="true"></div>
+
+      <button id="topStar" class="top-star" type="button" aria-label="点亮或切换圣诞树顶星星灯色">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <radialGradient id="starGrad" cx="42%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fffef0"/>
+              <stop offset="48%" stop-color="#ffe082"/>
+              <stop offset="100%" stop-color="#f29b4b"/>
+            </radialGradient>
+          </defs>
+          <g class="star-rays" stroke="#ffe7a6" stroke-linecap="round" stroke-width="2.4" opacity=".8">
+            <line x1="50" y1="2" x2="50" y2="14"/>
+            <line x1="50" y1="86" x2="50" y2="98"/>
+            <line x1="2" y1="50" x2="14" y2="50"/>
+            <line x1="86" y1="50" x2="98" y2="50"/>
+            <line x1="16" y1="16" x2="25" y2="25"/>
+            <line x1="75" y1="75" x2="84" y2="84"/>
+            <line x1="84" y1="16" x2="75" y2="25"/>
+            <line x1="25" y1="75" x2="16" y2="84"/>
+          </g>
+          <path class="star-body" d="M50 11 L61 36 L88 39 L67 57 L73 84 L50 70 L27 84 L33 57 L12 39 L39 36 Z" fill="url(#starGrad)" stroke="#fff7d4" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <img id="treeImg" class="tree-img" src="assets/tree.webp" alt="覆雪圣诞树">
+
+      <svg id="lightsSvg" class="lights-svg" viewBox="0 0 100 138" aria-hidden="true"></svg>
+
+      <div id="ornamentsLayer" class="ornaments-layer" aria-label="点击树身挂上或拖动调整挂件"></div>
+
+      <div id="cuddleHearts" class="cuddle-hearts" aria-hidden="true">❤️ ✨ ❤️</div>
+
+      <div id="romChar" class="char char-rom" role="button" tabindex="0" aria-label="和猫咪 Rom 贴贴">
+        <img id="romImg" src="assets/rom.webp" alt="圣诞装猫咪 Rom">
+        <span class="char-tag">猫咪 Rom</span>
+      </div>
+
+      <div id="jerryChar" class="char char-jerry" role="button" tabindex="0" aria-label="和小老鼠 Jerry 贴贴">
+        <img id="jerryImg" src="assets/jerry.webp" alt="圣诞装老鼠 Jerry">
+        <span class="char-tag">老鼠 Jerry</span>
+      </div>
+
+      <button id="giftBtn" class="gift-btn" type="button" aria-label="拆开树下圣诞礼盒">
+        <span class="gift-badge">点我拆礼盒 🎁</span>
+        <img id="giftImg" src="assets/giftbox.webp" alt="圣诞礼盒">
+      </button>
+    </div>
+  </section>
+
+  <footer class="dock">
+    <!-- Mode 1: DIY Decorating Panel -->
+    <div class="diy-panel" id="diyPanel">
+      <div class="diy-tools">
+        <div class="theme-dots" aria-label="选择圣诞树灯串颜色">
+          <button class="theme-dot active" data-t="warm" type="button" title="暖金奶油光" aria-label="暖金奶油光"></button>
+          <button class="theme-dot" data-t="berry" type="button" title="莓果粉金光" aria-label="莓果粉金光"></button>
+          <button class="theme-dot" data-t="frost" type="button" title="冰雪星蓝光" aria-label="冰雪星蓝光"></button>
+          <span id="countChip" class="count-chip">已挂 0 颗</span>
+        </div>
+        <div class="mini-actions">
+          <button id="autoBtn" class="mini-btn" type="button">✨ 随机装扮</button>
+          <button id="undoBtn" class="mini-btn" type="button">撤销</button>
+          <button id="clearBtn" class="mini-btn" type="button">清空</button>
+        </div>
+      </div>
+      <div id="ornTray" class="orn-tray" role="listbox" aria-label="选择挂件"></div>
+      <button id="lightUpBtn" class="puff-btn" type="button">✨ 点亮树顶大星星</button>
+    </div>
+
+    <!-- Mode 2: Lit Tree Panel -->
+    <div class="lit-panel">
+      <button id="openGiftBtn" class="puff-btn glow" type="button">🎁 拆开树下圣诞礼盒</button>
+      <p class="lit-hint">点树顶星星可切换灯色 · 点 Rom 和 Jerry 贴贴</p>
+    </div>
+
+    <!-- Mode 3: Dual Keepsake Panel -->
+    <div class="keepsake-panel">
+      <div class="keepsake-grid">
+        <button id="openPolaroidBtn" class="k-card" type="button">
+          <img id="polaroidThumb" class="k-thumb" alt="专属圣诞树拍立得缩略图">
+          <div class="k-meta">
+            <strong>圣诞树拍立得</strong>
+            <span>点开长按保存</span>
+          </div>
+        </button>
+        <button id="openCouponBtn" class="k-card" type="button">
+          <img id="couponThumb" class="k-thumb coupon-thumb" src="assets/wish-coupon.png" loading="lazy" alt="曼宝的圣诞许愿券缩略图">
+          <div class="k-meta">
+            <strong>圣诞许愿券</strong>
+            <span>任意心愿 × 1</span>
+          </div>
+        </button>
+      </div>
+      <p class="keepsake-tip">两张纪念卡都能点开保存 · 左上角可随时回去改装扮</p>
+    </div>
+  </footer>
+</main>
+
+<!-- Christmas Letter Dialog -->
+<dialog id="letterDialog" aria-label="邱先生写给曼宝的圣诞贺卡">
+  <div class="letter-sheet">
+    <button id="letterClose" class="dlg-close" type="button" aria-label="关闭信纸">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="letter-head">
+      <div>
+        <div class="letter-to">亲爱的曼宝（小老鼠 Jerry）：</div>
+        <div class="letter-date">2026.12.25 · 圣诞夜专递</div>
+      </div>
+      <div class="stamp-wrap">
+        <img src="assets/stamp.webp" loading="lazy" alt="Rom 和 Jerry 圣诞邮票">
+        <div class="postmark">12.25<br>圣诞快乐</div>
+      </div>
+    </div>
+    <div class="letter-body">
+      <p>圣诞快乐呀！今年冬天，想送你一棵只属于你的圣诞树——你刚刚亲手挂上的每一颗小奶酪、小鱼干和暖灯，都是这个冬夜最甜的风景。</p>
+      <p>平时总爱斗嘴打闹的猫咪 Rom 和小老鼠 Jerry，到了圣诞夜也要安安静静挨在一起，把一整年的偏爱、温柔和好运都系进红丝带里送给你。</p>
+      <p>树下还藏了一张<strong>圣诞许愿券</strong>和一张<strong>刚刚拍下的圣诞树拍立得</strong>，许愿券随时找邱先生兑现——只要是曼宝想要的，大猫咪 Rom 都会认认真真帮你实现。</p>
+    </div>
+    <div class="letter-ps">
+      P.S. 悄悄预告一下：6 天后的 12 月 31 日，还有一封跨年邀请函会准时寄到你手里哦，记得留好 2027 第一秒的拥抱 ❄️
+    </div>
+    <div class="letter-sign">
+      一直偏爱你的 邱先生
+      <small>（你的大猫咪 Rom 🐱）</small>
+    </div>
+    <div class="letter-actions">
+      <button id="ansSoft" class="ans-btn ans-soft" type="button">收下圣诞礼物</button>
+      <button id="ansSweet" class="ans-btn ans-sweet" type="button">连 Rom 一起收下 ❤️</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Keepsake High-Res Preview Modal (WeChat long-press friendly) -->
+<dialog id="keepsakeModal" aria-label="保存圣诞纪念卡">
+  <div class="k-modal-box">
+    <button id="kModalClose" class="k-modal-close" type="button" aria-label="收起纪念卡">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="k-tabs" role="tablist">
+      <button id="tabPolaroid" class="k-tab active" type="button" role="tab">📸 专属圣诞树拍立得</button>
+      <button id="tabCoupon" class="k-tab" type="button" role="tab">🎟️ 曼宝的圣诞许愿券</button>
+    </div>
+    <img id="kPreviewImg" class="k-preview-img" alt="圣诞纪念卡高清预览">
+    <p id="kModalTip" class="k-modal-tip">长按上方图片即可保存到相册，发给邱先生盖章兑现 ✨</p>
+    <div class="k-modal-actions">
+      <a id="kDownloadLink" class="k-save-btn" download="曼宝的专属圣诞树拍立得.png">保存高清 PNG</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const scene = $('scene');
+  const treeZone = $('treeZone');
+  const ornamentsLayer = $('ornamentsLayer');
+  const lightsSvg = $('lightsSvg');
+  const topStar = $('topStar');
+  const lead = $('lead');
+  const countChip = $('countChip');
+  const lightUpBtn = $('lightUpBtn');
+  const whisperToast = $('whisperToast');
+  const letterDialog = $('letterDialog');
+  const keepsakeModal = $('keepsakeModal');
+
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function rrect(c, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.arcTo(x + w, y, x + w, y + h, rad);
+    c.arcTo(x + w, y + h, x, y + h, rad);
+    c.arcTo(x, y + h, x, y, rad);
+    c.arcTo(x, y, x + w, y, rad);
+    c.closePath();
+  }
+
+  /* =========================================================
+     1. 9 Custom Rom & Jerry Ornaments (SVG + 1:1 Canvas draw)
+     ========================================================= */
+  const ORNAMENT_TYPES = [
+    {
+      id: 'cheese', name: '小奶酪',
+      svg: `<svg viewBox="0 0 64 64"><path d="M10 40 L34 15 C44 17 53 24 55 34 L55 46 C55 49 52 51 49 51 L13 51 C10 51 9 48 10 40 Z" fill="#ffd466" stroke="#c9842b" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 40 L54 34" stroke="#f2a93b" stroke-width="2.2"/><circle cx="24" cy="43" r="4.2" fill="#e59a32"/><circle cx="40" cy="43" r="5" fill="#e59a32"/><circle cx="34" cy="28" r="3.4" fill="#f0ab3d"/><circle cx="46" cy="31" r="2.6" fill="#f0ab3d"/><circle cx="32" cy="11" r="3" fill="none" stroke="#ffe49e" stroke-width="2"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.fillStyle = '#ffd466'; c.strokeStyle = '#c9842b'; c.lineWidth = 2.6; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(10, 40); c.lineTo(34, 15); c.quadraticCurveTo(49, 18, 55, 34); c.lineTo(55, 46);
+        c.quadraticCurveTo(55, 51, 49, 51); c.lineTo(13, 51); c.quadraticCurveTo(9, 51, 10, 40); c.closePath();
+        c.fill(); c.stroke();
+        c.fillStyle = '#e59a32';
+        [[24,43,4.2],[40,43,5],[34,28,3.4],[46,31,2.6]].forEach(([x,y,rad]) => { c.beginPath(); c.arc(x,y,rad,0,Math.PI*2); c.fill(); });
+        c.restore();
+      }
+    },
+    {
+      id: 'fish', name: '小鱼干',
+      svg: `<svg viewBox="0 0 64 64"><path d="M46 32 L57 22 L54 32 L57 42 Z" fill="#9bc0dc" stroke="#4f6c88" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="29" cy="32" rx="19" ry="12" fill="#b7d5ec" stroke="#4f6c88" stroke-width="2.5"/><path d="M24 23 Q28 32 24 41 M32 22 Q36 32 32 42" stroke="#6d8eac" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="18" cy="30" r="2.6" fill="#2d394b"/><circle cx="17.2" cy="29.2" r=".9" fill="#fff"/><path d="M13 35 Q16 37 19 35" stroke="#4f6c88" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.fillStyle = '#9bc0dc'; c.strokeStyle = '#4f6c88'; c.lineWidth = 2.4; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(46,32); c.lineTo(57,22); c.lineTo(54,32); c.lineTo(57,42); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#b7d5ec'; c.beginPath(); c.ellipse(29,32,19,12,0,0,Math.PI*2); c.fill(); c.stroke();
+        c.fillStyle = '#2d394b'; c.beginPath(); c.arc(18,30,2.6,0,Math.PI*2); c.fill();
+        c.restore();
+      }
+    },
+    {
+      id: 'bow', name: '蝴蝶结',
+      svg: `<svg viewBox="0 0 64 64"><path d="M30 33 L18 54 L27 50 L31 35 Z M34 33 L46 54 L37 50 L33 35 Z" fill="#f37c98" stroke="#b33d5c" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 30 C21 15 9 18 11 30 C13 40 24 38 32 32 C40 38 51 40 53 30 C55 18 43 15 32 30 Z" fill="#ff9fb6" stroke="#b33d5c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="31" r="6" fill="#ffd2dc" stroke="#b33d5c" stroke-width="2.2"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.fillStyle = '#f37c98'; c.strokeStyle = '#b33d5c'; c.lineWidth = 2.2;
+        c.beginPath(); c.moveTo(30,33); c.lineTo(18,54); c.lineTo(27,50); c.lineTo(31,35); c.closePath(); c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(34,33); c.lineTo(46,54); c.lineTo(37,50); c.lineTo(33,35); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#ff9fb6';
+        c.beginPath(); c.ellipse(20,28,11,8,-0.25,0,Math.PI*2); c.fill(); c.stroke();
+        c.beginPath(); c.ellipse(44,28,11,8,0.25,0,Math.PI*2); c.fill(); c.stroke();
+        c.fillStyle = '#ffd2dc'; c.beginPath(); c.arc(32,30,6,0,Math.PI*2); c.fill(); c.stroke();
+        c.restore();
+      }
+    },
+    {
+      id: 'bell', name: '金铃铛',
+      svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="14" r="4" fill="none" stroke="#ffd878" stroke-width="2.6"/><path d="M32 18 C21 18 17 28 15 39 L11 46 L53 46 L49 39 C47 28 43 18 32 18 Z" fill="#ffd976" stroke="#b97822" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="50" r="4.8" fill="#f0a83a" stroke="#b97822" stroke-width="2.2"/><path d="M24 26 Q22 33 20 39" stroke="#fff7d4" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.fillStyle = '#ffd976'; c.strokeStyle = '#b97822'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(32,18); c.bezierCurveTo(21,18,17,28,15,39); c.lineTo(11,46); c.lineTo(53,46); c.lineTo(49,39); c.bezierCurveTo(47,28,43,18,32,18); c.closePath();
+        c.fill(); c.stroke();
+        c.fillStyle = '#f0a83a'; c.beginPath(); c.arc(32,50,4.8,0,Math.PI*2); c.fill(); c.stroke();
+        c.restore();
+      }
+    },
+    {
+      id: 'candy', name: '拐杖糖',
+      svg: `<svg viewBox="0 0 64 64"><path d="M38 54 L38 24 C38 15 24 15 24 24" fill="none" stroke="#fff6ee" stroke-width="10" stroke-linecap="round"/><path d="M38 54 L38 24 C38 15 24 15 24 24" fill="none" stroke="#e45773" stroke-width="10" stroke-linecap="round" stroke-dasharray="6 7"/><path d="M38 54 L38 24 C38 15 24 15 24 24" fill="none" stroke="#b3344e" stroke-width="1.8" stroke-linecap="round" opacity=".35"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.lineCap = 'round'; c.lineWidth = 10;
+        const p = () => { c.beginPath(); c.moveTo(38,54); c.lineTo(38,24); c.arc(31,24,7,0,Math.PI,true); };
+        c.strokeStyle = '#fff6ee'; p(); c.stroke();
+        c.strokeStyle = '#e45773'; c.setLineDash([6,7]); p(); c.stroke(); c.setLineDash([]);
+        c.restore();
+      }
+    },
+    {
+      id: 'ginger', name: '姜饼人',
+      svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="19" r="10" fill="#d48c53" stroke="#8a4c22" stroke-width="2.4"/><path d="M16 32 L48 32 M25 29 L22 52 M39 29 L42 52" stroke="#d48c53" stroke-width="10" stroke-linecap="round"/><path d="M24 29 L40 29 L40 43 L24 43 Z" fill="#d48c53"/><circle cx="28.5" cy="18" r="1.7" fill="#3a1f10"/><circle cx="35.5" cy="18" r="1.7" fill="#3a1f10"/><path d="M28.5 22.5 Q32 25.5 35.5 22.5" stroke="#fff4e4" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="32" cy="34" r="2.2" fill="#e95772"/><circle cx="32" cy="40" r="2.2" fill="#77c78f"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.strokeStyle = '#d48c53'; c.lineWidth = 10; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(16,32); c.lineTo(48,32); c.moveTo(26,30); c.lineTo(22,52); c.moveTo(38,30); c.lineTo(42,52); c.stroke();
+        c.fillStyle = '#d48c53'; c.fillRect(24,28,16,16);
+        c.beginPath(); c.arc(32,19,10,0,Math.PI*2); c.fill();
+        c.strokeStyle = '#8a4c22'; c.lineWidth = 2.2; c.stroke();
+        c.fillStyle = '#3a1f10'; c.beginPath(); c.arc(28.5,18,1.7,0,Math.PI*2); c.arc(35.5,18,1.7,0,Math.PI*2); c.fill();
+        c.fillStyle = '#e95772'; c.beginPath(); c.arc(32,34,2.3,0,Math.PI*2); c.fill();
+        c.fillStyle = '#77c78f'; c.beginPath(); c.arc(32,40,2.3,0,Math.PI*2); c.fill();
+        c.restore();
+      }
+    },
+    {
+      id: 'sock', name: '圣诞袜',
+      svg: `<svg viewBox="0 0 64 64"><path d="M24 18 L44 18 L44 37 C44 46 37 52 28 52 L21 52 C15 52 13 46 16 41 C18 37 24 36 24 34 Z" fill="#e5566d" stroke="#9b2740" stroke-width="2.4" stroke-linejoin="round"/><rect x="21" y="12" width="26" height="9" rx="4.5" fill="#fff7ea" stroke="#c89e8c" stroke-width="2.2"/><path d="M20 42 Q26 42 26 49" stroke="#ffe1a8" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.fillStyle = '#e5566d'; c.strokeStyle = '#9b2740'; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(24,18); c.lineTo(44,18); c.lineTo(44,37); c.quadraticCurveTo(44,52,28,52);
+        c.lineTo(21,52); c.quadraticCurveTo(13,52,16,41); c.quadraticCurveTo(18,37,24,35); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#fff7ea'; c.strokeStyle = '#c89e8c';
+        rrect(c, 21, 12, 26, 9, 4.5); c.fill(); c.stroke();
+        c.restore();
+      }
+    },
+    {
+      id: 'snowball', name: '雪花球',
+      svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="18" fill="#bce8ff" stroke="#5b9ec6" stroke-width="2.4"/><rect x="27" y="11" width="10" height="6" rx="2" fill="#ffd478" stroke="#b87c24" stroke-width="2"/><path d="M32 23 V45 M21 34 H43 M24.5 26.5 L39.5 41.5 M39.5 26.5 L24.5 41.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="24" cy="25" r="3" fill="#fff" opacity=".65"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.fillStyle = '#bce8ff'; c.strokeStyle = '#5b9ec6'; c.lineWidth = 2.4;
+        c.beginPath(); c.arc(32,34,18,0,Math.PI*2); c.fill(); c.stroke();
+        c.fillStyle = '#ffd478'; c.fillRect(27,11,10,6);
+        c.strokeStyle = '#fff'; c.lineWidth = 2.3; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(32,23); c.lineTo(32,45); c.moveTo(21,34); c.lineTo(43,34);
+        c.moveTo(24.5,26.5); c.lineTo(39.5,41.5); c.moveTo(39.5,26.5); c.lineTo(24.5,41.5); c.stroke();
+        c.restore();
+      }
+    },
+    {
+      id: 'letter', name: '悄悄话',
+      svg: `<svg viewBox="0 0 64 64"><rect x="11" y="18" width="42" height="30" rx="5" fill="#fff7ea" stroke="#c96b7e" stroke-width="2.5"/><path d="M13 21 L32 35 L51 21" fill="none" stroke="#c96b7e" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 39 C27 35 25 32 28 29 C30 27.5 32 29.5 32 30.8 C32 29.5 34 27.5 36 29 C39 32 37 35 32 39 Z" fill="#f15f7f"/></svg>`,
+      draw(c, r) {
+        c.save(); c.scale(r / 32, r / 32); c.translate(-32, -32);
+        c.fillStyle = '#fff7ea'; c.strokeStyle = '#c96b7e'; c.lineWidth = 2.5;
+        rrect(c, 11, 18, 42, 30, 5); c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(13,21); c.lineTo(32,35); c.lineTo(51,21); c.stroke();
+        c.fillStyle = '#f15f7f'; c.beginPath(); c.arc(30,31,3.2,0,Math.PI*2); c.arc(34,31,3.2,0,Math.PI*2); c.moveTo(27,32); c.lineTo(32,38); c.lineTo(37,32); c.fill();
+        c.restore();
+      }
+    }
+  ];
+
+  const WHISPERS = [
+    '大猫咪 Rom 宣布：今晚所有的好运都归小老鼠 Jerry ✨',
+    '这颗小奶酪留给最甜的曼宝，不许偷偷饿肚子 🧀',
+    '平时爱拌嘴，但圣诞夜 Rom 只想把 Jerry 捂得暖暖的 ❤️',
+    '挂一颗小鱼干，换曼宝今年冬天每天都笑眼弯弯 🐟',
+    '下雪天最浪漫的事，是和你一起装扮一棵只属于我们的树 ❄️',
+    '悄悄记在圣诞袜里：6 天后还有 2027 跨年的第一个拥抱 💌',
+    '不管怎么摆都好看，因为是曼宝亲手装扮的圣诞树呀 🎀',
+    '叮咚！收到一条来自邱先生的圣诞偏爱，有效期：一直有效 🔔'
+  ];
+  let whisperIdx = 0, toastTimer = null;
+
+  function showWhisper(text) {
+    whisperToast.textContent = text;
+    whisperToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => whisperToast.classList.remove('show'), 2800);
+  }
+
+  /* =========================================================
+     2. String Lights Architecture & Themes
+     ========================================================= */
+  const LIGHT_THEMES = {
+    warm:  ['#fff4c2', '#ffd16e', '#ffae70', '#ff9db6'],
+    berry: ['#ff97b5', '#ffd782', '#ff648b', '#fff0f6'],
+    frost: ['#a8e9ff', '#fff0b3', '#cbbdff', '#ffffff']
+  };
+  const THEME_ORDER = ['warm', 'berry', 'frost'];
+  const THEME_NAMES = { warm: '暖金奶油光', berry: '莓果粉金光', frost: '冰雪星蓝光' };
+  let currentTheme = 'warm';
+
+  // 4 graceful garland arcs across the tree (viewBox 0 0 100 138)
+  const GARLANDS = [
+    { d: 'M36 33 Q50 39 64 33', bulbs: [[38,34],[44,36.2],[50,37],[56,36.2],[62,34]] },
+    { d: 'M27 56 Q50 65 73 56', bulbs: [[29,57.5],[36,60.2],[43,61.8],[50,62.3],[57,61.8],[64,60.2],[71,57.5]] },
+    { d: 'M19 81 Q50 93 81 81', bulbs: [[21,82.5],[29,85.6],[37,87.8],[45,89],[55,89],[63,87.8],[71,85.6],[79,82.5]] },
+    { d: 'M13 106 Q50 119 87 106', bulbs: [[15,107.5],[24,110.8],[33,113.2],[42,114.6],[50,115],[58,114.6],[67,113.2],[76,110.8],[85,107.5]] }
+  ];
+
+  const bulbEls = [];
+  function buildLights() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const defs = document.createElementNS(ns, 'defs');
+    defs.innerHTML = `<filter id="bulbGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+    lightsSvg.appendChild(defs);
+
+    let idx = 0;
+    GARLANDS.forEach((g, gi) => {
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', g.d);
+      path.setAttribute('class', 'wire');
+      lightsSvg.appendChild(path);
+
+      g.bulbs.forEach(([x, y]) => {
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('cx', x);
+        c.setAttribute('cy', y);
+        c.setAttribute('r', '2.15');
+        c.setAttribute('class', 'bulb');
+        c.setAttribute('filter', 'url(#bulbGlow)');
+        c.style.animationDelay = `${((idx * 0.37) % 2.4).toFixed(2)}s`;
+        c.dataset.tier = String(gi);
+        c.dataset.idx = String(idx);
+        lightsSvg.appendChild(c);
+        bulbEls.push({ el: c, x, y, tier: gi, idx });
+        idx++;
+      });
+    });
+    applyLightColors();
+  }
+
+  function applyLightColors() {
+    const pal = LIGHT_THEMES[currentTheme];
+    bulbEls.forEach(b => {
+      b.el.setAttribute('fill', pal[b.idx % pal.length]);
+    });
+    scene.dataset.theme = currentTheme;
+    document.querySelectorAll('.theme-dot').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.t === currentTheme);
+    });
+  }
+
+  function syncProgressiveLights() {
+    if (scene.classList.contains('lit')) {
+      bulbEls.forEach(b => b.el.classList.add('on'));
+      return;
+    }
+    const litCount = Math.min(bulbEls.length, Math.floor(placed.length * 3.2));
+    bulbEls.forEach((b, i) => {
+      b.el.classList.toggle('on', i < litCount);
+    });
+  }
+
+  /* =========================================================
+     3. Pure Web Audio Christmas Music Box + Tactile Chimes
+     ========================================================= */
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let actx = null, masterGain = null, musicPlaying = false, userMuted = false, musicRev = 0, pauseTimer = null;
+
+  // F major slow warm 3/4 arrangement of "We Wish You a Merry Christmas" (16 bars = 48 beats)
+  function buildChristmasMusicBox(ctx) {
+    const sr = ctx.sampleRate;
+    const beat = 0.62; // ~96 BPM cozy music-box waltz
+    const bars = 16;
+    const loopLen = bars * 3 * beat;
+    const tail = 3.0;
+    const total = Math.ceil((loopLen + tail) * sr);
+    const buf = ctx.createBuffer(2, total, sr);
+    const L = buf.getChannelData(0), R = buf.getChannelData(1);
+
+    const freq = m => 440 * Math.pow(2, (m - 69) / 12);
+    function addTone(midi, startSec, dur, amp, pan) {
+      const f = freq(midi);
+      const s0 = Math.floor(startSec * sr);
+      const len = Math.min(total - s0, Math.floor(dur * sr));
+      const gL = amp * (0.55 - pan * 0.28);
+      const gR = amp * (0.55 + pan * 0.28);
+      const atk = Math.max(1, Math.floor(0.005 * sr));
+      for (let i = 0; i < len; i++) {
+        const t = i / sr;
+        const env = (i < atk ? i / atk : 1) * Math.exp(-t * 2.15) * (0.85 + 0.15 * Math.exp(-t * 14));
+        const sig = (
+          Math.sin(2 * Math.PI * f * t) +
+          0.32 * Math.sin(2 * Math.PI * f * 2 * t) * Math.exp(-t * 2.4) +
+          0.11 * Math.sin(2 * Math.PI * f * 3.005 * t) * Math.exp(-t * 4.5) +
+          0.04 * Math.sin(2 * Math.PI * f * 5.4 * t) * Math.exp(-t * 16)
+        ) * env;
+        L[s0 + i] += sig * gL;
+        R[s0 + i] += sig * gR;
+      }
+    }
+
+    // Melody: [beatOffset, midiNote, durationBeats]
+    // Key of F major: C5=72, F5=77, G5=79, A5=81, Bb5=82, C6=84, D5=74, E5=76, D6=86
+    const melody = [
+      // Phrase 1: We wish you a Merry Christmas (pickup on beat 0 -> bar 1-4)
+      [0, 72, 1],
+      [1, 77, 1], [2, 77, .5], [2.5, 79, .5], [3, 77, .5], [3.5, 76, .5],
+      [4, 74, 1], [5, 74, 1], [6, 74, 1],
+      [7, 79, 1], [8, 79, .5], [8.5, 81, .5], [9, 79, .5], [9.5, 77, .5],
+      [10, 76, 1], [11, 72, 1], [12, 72, 1],
+      [13, 81, 1], [14, 81, .5], [14.5, 82, .5], [15, 81, .5], [15.5, 79, .5],
+      [16, 77, 1], [17, 74, 1], [18, 72, .5], [18.5, 72, .5],
+      [19, 74, 1], [20, 79, 1], [21, 76, 1],
+      [22, 77, 2],
+      // Phrase 2: Good tidings we bring to you and your kin...
+      [24, 72, 1],
+      [25, 77, 1], [26, 77, 1], [27, 77, 1],
+      [28, 76, 2], [30, 76, 1],
+      [31, 77, 1], [32, 76, 1], [33, 74, 1],
+      [34, 72, 2], [36, 79, 1],
+      [37, 81, 1], [38, 79, 1], [39, 77, 1],
+      [40, 84, 1], [41, 72, 1], [42, 72, .5], [42.5, 72, .5],
+      [43, 74, 1], [44, 79, 1], [45, 76, 1],
+      [46, 77, 2]
+    ];
+
+    // Gentle waltz arpeggio accompaniment
+    const chords = [
+      [1,  [53, 60, 65]], [4,  [58, 62, 65]], [7,  [55, 62, 67]], [10, [48, 55, 64]],
+      [13, [53, 60, 69]], [16, [58, 65, 70]], [19, [55, 62, 67]], [22, [53, 60, 65]],
+      [25, [53, 60, 65]], [28, [48, 55, 64]], [31, [50, 57, 65]], [34, [48, 55, 60]],
+      [37, [53, 60, 69]], [40, [48, 60, 67]], [43, [58, 62, 67]], [46, [53, 60, 65]]
+    ];
+
+    melody.forEach(([b, m, d], i) => {
+      addTone(m, b * beat, Math.max(1.4, d * beat * 2.1), 0.16, (i % 2 ? 0.18 : -0.18));
+      // Soft high sparkle octave on strong beats
+      if (b % 3 === 1) addTone(m + 12, b * beat + 0.012, 1.3, 0.042, 0.25);
+    });
+
+    chords.forEach(([b, notes]) => {
+      notes.forEach((m, k) => {
+        addTone(m, (b + k * 0.95) * beat, 2.2, k === 0 ? 0.095 : 0.068, (k - 1) * 0.28);
+      });
+    });
+
+    // Fold tail back into start for seamless loop
+    const loopSamples = Math.floor(loopLen * sr);
+    const out = ctx.createBuffer(2, loopSamples, sr);
+    const oL = out.getChannelData(0), oR = out.getChannelData(1);
+    const delaySamp = Math.floor(0.28 * sr);
+    for (let i = 0; i < loopSamples; i++) {
+      let l = L[i] + (i + loopSamples < total ? L[i + loopSamples] : 0);
+      let r = R[i] + (i + loopSamples < total ? R[i + loopSamples] : 0);
+      if (i >= delaySamp) {
+        l += R[i - delaySamp] * 0.18;
+        r += L[i - delaySamp] * 0.18;
+      }
+      oL[i] = Math.tanh(l * 1.05);
+      oR[i] = Math.tanh(r * 1.05);
+    }
+    return out;
+  }
+
+  function ensureAudio() {
+    if (!AudioCtx) return null;
+    if (!actx || actx.state === 'closed') {
+      actx = new AudioCtx();
+      const master = actx.createGain();
+      masterGain = master.gain;
+      masterGain.value = 0;
+      master.connect(actx.destination);
+      const src = actx.createBufferSource();
+      src.buffer = buildChristmasMusicBox(actx);
+      src.loop = true;
+      src.connect(master);
+      src.start();
+    }
+    return actx;
+  }
+
+  function updateMusicBtn(on) {
+    musicPlaying = on;
+    $('music').setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  async function startMusic() {
+    if (musicPlaying || document.hidden || !AudioCtx) return;
+    const rev = ++musicRev;
+    clearTimeout(pauseTimer);
+    updateMusicBtn(true);
+    try {
+      const ctx = ensureAudio();
+      await ctx.resume();
+      if (rev !== musicRev) return;
+      if (document.hidden || ctx.state !== 'running') return stopMusic();
+      masterGain.setTargetAtTime(0.85, ctx.currentTime, 0.08);
+    } catch {
+      if (rev === musicRev) stopMusic();
+    }
+  }
+
+  function stopMusic() {
+    musicRev++;
+    updateMusicBtn(false);
+    if (!actx || !masterGain) return;
+    try {
+      masterGain.setTargetAtTime(0, actx.currentTime, 0.04);
+      clearTimeout(pauseTimer);
+      pauseTimer = setTimeout(() => {
+        if (!musicPlaying && actx && actx.state === 'running') actx.suspend().catch(() => {});
+      }, 180);
+    } catch {}
+  }
+
+  function maybeAutoMusic() {
+    if (!musicPlaying && !userMuted && !document.hidden) startMusic();
+  }
+
+  // Soft crystal chime feedback for hanging ornaments / cuddling / lighting star
+  const SCALE_NOTES = [72, 74, 77, 79, 81, 84, 86, 89];
+  function playChime(noteIndex = 0, chord = false) {
+    if (userMuted || !AudioCtx) return;
+    try {
+      const ctx = ensureAudio();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const notes = chord ? [72, 77, 81, 84, 89] : [SCALE_NOTES[noteIndex % SCALE_NOTES.length]];
+      notes.forEach((m, k) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+        const t0 = now + k * 0.065;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(chord ? 0.09 : 0.11, t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + (chord ? 1.15 : 0.65));
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + 1.25);
+      });
+    } catch {}
+  }
+
+  $('music').addEventListener('click', () => {
+    if (musicPlaying) { userMuted = true; stopMusic(); }
+    else { userMuted = false; startMusic(); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && musicPlaying) stopMusic();
+  });
+
+  /* =========================================================
+     4. Canvas Snowfall + Interactive Stardust & Celebration
+     ========================================================= */
+  const snowCanvas = $('snowCanvas');
+  const sctx = snowCanvas.getContext('2d');
+  let sw = 0, sh = 0, sdpr = 1;
+  let flakes = [], sparks = [], rings = [];
+
+  function initSnow() {
+    sdpr = Math.min(window.devicePixelRatio || 1, 2);
+    sw = scene.clientWidth;
+    sh = scene.clientHeight;
+    snowCanvas.width = Math.max(1, Math.round(sw * sdpr));
+    snowCanvas.height = Math.max(1, Math.round(sh * sdpr));
+    sctx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+    const count = sw < 520 ? 58 : 88;
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * sw,
+      y: Math.random() * sh,
+      r: 1.1 + Math.random() * 2.6,
+      vy: 14 + Math.random() * 28,
+      vx: -7 + Math.random() * 14,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.35 + Math.random() * 0.55,
+      gold: Math.random() < 0.22
+    }));
+  }
+
+  function spawnStarburst(x, y, count = 26, ring = false) {
+    const pal = LIGHT_THEMES[currentTheme];
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const spd = 38 + Math.random() * 110;
+      sparks.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 16,
+        r: 1.5 + Math.random() * 2.6,
+        life: 0.75 + Math.random() * 0.65,
+        age: 0,
+        color: pal[i % pal.length]
+      });
+    }
+    if (ring) {
+      rings.push({ x, y, r: 8, maxR: Math.min(sw, sh) * 0.36, age: 0, life: 1.05, color: pal[0] });
+    }
+    if (sparks.length > 180) sparks = sparks.slice(-180);
+  }
+
+  let lastTs = performance.now();
+  function snowLoop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (!document.hidden && sw && sh) {
+      sctx.clearRect(0, 0, sw, sh);
+      const isLit = scene.classList.contains('lit');
+
+      for (const f of flakes) {
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(ts * 0.0009 + f.phase) * 14) * dt;
+        if (f.y > sh + 8) { f.y = -8; f.x = Math.random() * sw; }
+        if (f.x < -8) f.x = sw + 8;
+        if (f.x > sw + 8) f.x = -8;
+
+        sctx.beginPath();
+        sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        if (isLit && f.gold) {
+          sctx.fillStyle = `rgba(255,226,154,${(f.alpha * 0.92).toFixed(2)})`;
+        } else {
+          sctx.fillStyle = `rgba(255,250,255,${f.alpha.toFixed(2)})`;
+        }
+        sctx.fill();
+      }
+
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const rg = rings[i];
+        rg.age += dt;
+        if (rg.age >= rg.life) { rings.splice(i, 1); continue; }
+        const p = rg.age / rg.life;
+        const rad = rg.r + (rg.maxR - rg.r) * (1 - Math.pow(1 - p, 3));
+        sctx.save();
+        sctx.strokeStyle = rg.color;
+        sctx.globalAlpha = (1 - p) * 0.65;
+        sctx.lineWidth = 2.6 * (1 - p) + 0.5;
+        sctx.beginPath(); sctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2); sctx.stroke();
+        sctx.restore();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.age += dt;
+        if (sp.age >= sp.life) { sparks.splice(i, 1); continue; }
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.vy += 65 * dt;
+        sp.vx *= 0.98;
+        const a = 1 - sp.age / sp.life;
+        sctx.save();
+        sctx.globalAlpha = a;
+        sctx.fillStyle = sp.color;
+        sctx.beginPath();
+        // 4-point sparkle
+        const sz = sp.r * (0.6 + a * 0.8);
+        sctx.moveTo(sp.x, sp.y - sz * 1.7);
+        sctx.lineTo(sp.x + sz * 0.55, sp.y - sz * 0.55);
+        sctx.lineTo(sp.x + sz * 1.7, sp.y);
+        sctx.lineTo(sp.x + sz * 0.55, sp.y + sz * 0.55);
+        sctx.lineTo(sp.x, sp.y + sz * 1.7);
+        sctx.lineTo(sp.x - sz * 0.55, sp.y + sz * 0.55);
+        sctx.lineTo(sp.x - sz * 1.7, sp.y);
+        sctx.lineTo(sp.x - sz * 0.55, sp.y - sz * 0.55);
+        sctx.closePath();
+        sctx.fill();
+        sctx.restore();
+      }
+    }
+    requestAnimationFrame(snowLoop);
+  }
+
+  /* =========================================================
+     5. DIY Ornament Placement, Dragging & Preset Layouts
+     ========================================================= */
+  let selectedType = 'cheese';
+  let placed = []; // [{ uid, typeId, xPct, yPct, el }]
+  let uidSeq = 1;
+
+  function buildTray() {
+    const tray = $('ornTray');
+    ORNAMENT_TYPES.forEach((t, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'orn-item' + (idx === 0 ? ' selected' : '');
+      btn.dataset.id = t.id;
+      btn.innerHTML = `${t.svg}<span>${t.name}</span>`;
+      btn.addEventListener('click', () => {
+        selectedType = t.id;
+        tray.querySelectorAll('.orn-item').forEach(b => b.classList.toggle('selected', b.dataset.id === t.id));
+      });
+      tray.appendChild(btn);
+    });
+  }
+
+  // Clamp (xPct, yPct) cleanly inside the triangular pine foliage silhouette
+  function clampToTree(xPct, yPct) {
+    const y = Math.max(15, Math.min(82, yPct));
+    const norm = (y - 12) / 72; // 0 near apex, 1 near bottom boughs
+    const halfW = 7 + norm * 33; // 7% .. 40%
+    const x = Math.max(50 - halfW, Math.min(50 + halfW, xPct));
+    return [x, y];
+  }
+
+  function updateCountUI() {
+    countChip.textContent = `已挂 ${placed.length} 颗`;
+    const ready = placed.length >= 3;
+    lightUpBtn.classList.toggle('glow', ready);
+    topStar.classList.toggle('ready', ready);
+    syncProgressiveLights();
+  }
+
+  function addOrnament(typeId, rawX, rawY, silent = false) {
+    const spec = ORNAMENT_TYPES.find(t => t.id === typeId) || ORNAMENT_TYPES[0];
+    const [xPct, yPct] = clampToTree(rawX, rawY);
+    const el = document.createElement('div');
+    el.className = 'orn';
+    el.style.left = xPct.toFixed(2) + '%';
+    el.style.top = yPct.toFixed(2) + '%';
+    el.innerHTML = spec.svg;
+    el.title = '拖动调整位置，轻点摇晃发声';
+
+    const item = { uid: uidSeq++, typeId: spec.id, xPct, yPct, el };
+    placed.push(item);
+    ornamentsLayer.appendChild(el);
+
+    // Drag, tap (jingle), or double-tap in DIY mode to remove
+    let startX = 0, startY = 0, moved = false, dragging = false, lastTap = 0;
+    el.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      dragging = true; moved = false;
+      startX = e.clientX; startY = e.clientY;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('dragging');
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 5) moved = true;
+      if (!moved) return;
+      const rect = ornamentsLayer.getBoundingClientRect();
+      const [nx, ny] = clampToTree(
+        ((e.clientX - rect.left) / rect.width) * 100,
+        ((e.clientY - rect.top) / rect.height) * 100
+      );
+      item.xPct = nx; item.yPct = ny;
+      el.style.left = nx.toFixed(2) + '%';
+      el.style.top = ny.toFixed(2) + '%';
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      el.classList.remove('dragging');
+      if (!moved) {
+        const now = Date.now();
+        if (!scene.classList.contains('lit') && now - lastTap < 340) {
+          el.remove();
+          placed = placed.filter(p => p.uid !== item.uid);
+          updateCountUI();
+          return;
+        }
+        lastTap = now;
+        el.classList.remove('jingle');
+        void el.offsetWidth;
+        el.classList.add('jingle');
+        maybeAutoMusic();
+        playChime(item.uid);
+        if (item.typeId === 'letter') {
+          showWhisper(WHISPERS[whisperIdx++ % WHISPERS.length]);
+        }
+      } else if (scene.classList.contains('answered')) {
+        refreshPolaroid();
+      }
+    };
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+
+    if (!silent) {
+      maybeAutoMusic();
+      playChime(placed.length - 1);
+      const rect = ornamentsLayer.getBoundingClientRect();
+      spawnStarburst(rect.left + rect.width * (xPct / 100), rect.top + rect.height * (yPct / 100), 10, false);
+      if (spec.id === 'letter') {
+        showWhisper(WHISPERS[whisperIdx++ % WHISPERS.length]);
+      } else if (placed.length === 1) {
+        showWhisper('挂得真好看！多挂几颗再点亮树顶大星星吧 ✨');
+      } else if (placed.length === 3) {
+        showWhisper('树顶大星星准备好啦，随时可以点亮整棵树 ✨');
+      }
+    }
+    updateCountUI();
+  }
+
+  ornamentsLayer.addEventListener('click', e => {
+    if (e.target.closest('.orn')) return;
+    if (scene.classList.contains('lit')) {
+      // Clicking tree while lit spawns gentle warm stardust
+      spawnStarburst(e.clientX, e.clientY, 14, false);
+      playChime(Math.floor(Math.random() * 8));
+      return;
+    }
+    const rect = ornamentsLayer.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    addOrnament(selectedType, xPct, yPct, false);
+  });
+
+  function autoDecorate(silent = false) {
+    clearOrnaments();
+    const preset = [
+      ['cheese', 44, 29], ['fish', 57, 34],
+      ['bell', 37, 45], ['letter', 53, 48], ['bow', 65, 47],
+      ['candy', 31, 61], ['ginger', 48, 63], ['snowball', 66, 63],
+      ['sock', 25, 75], ['cheese', 42, 76], ['fish', 59, 77], ['bell', 74, 74]
+    ];
+    preset.forEach(([id, x, y], i) => {
+      const jitterX = x + (Math.random() - 0.5) * 3;
+      const jitterY = y + (Math.random() - 0.5) * 2.5;
+      if (silent) addOrnament(id, jitterX, jitterY, true);
+      else setTimeout(() => addOrnament(id, jitterX, jitterY, true), i * 45);
+    });
+    if (!silent) {
+      maybeAutoMusic();
+      playChime(0, true);
+      showWhisper('Rom 和 Jerry 帮你把树挂得满满当当啦，还能拖动微调哦 ✨');
+    }
+  }
+
+  function clearOrnaments() {
+    placed.forEach(p => p.el.remove());
+    placed = [];
+    updateCountUI();
+  }
+
+  $('autoBtn').addEventListener('click', () => autoDecorate(false));
+  $('undoBtn').addEventListener('click', () => {
+    const last = placed.pop();
+    if (last) last.el.remove();
+    updateCountUI();
+  });
+  $('clearBtn').addEventListener('click', () => {
+    clearOrnaments();
+    showWhisper('树枝清空啦，重新按曼宝的心情摆吧 🎄');
+  });
+
+  document.querySelectorAll('.theme-dot').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTheme = btn.dataset.t;
+      applyLightColors();
+      showWhisper(`切换为「${THEME_NAMES[currentTheme]}」✨`);
+    });
+  });
+
+  /* =========================================================
+     6. Light Up Ritual, Cuddle Easter Egg & Letter Flow
+     ========================================================= */
+  function lightUpTree() {
+    maybeAutoMusic();
+    if (placed.length === 0) autoDecorate(true);
+    scene.classList.add('lit');
+    lead.innerHTML = '树顶星星亮起啦，快拆开树下给曼宝的<strong>圣诞礼盒</strong>吧 🎁';
+
+    // Cascading bottom-to-top bulb lighting
+    const sorted = [...bulbEls].sort((a, b) => b.tier - a.tier);
+    sorted.forEach((b, i) => {
+      b.el.classList.remove('on');
+      setTimeout(() => b.el.classList.add('on'), i * 32);
+    });
+
+    const starRect = topStar.getBoundingClientRect();
+    spawnStarburst(starRect.left + starRect.width / 2, starRect.top + starRect.height / 2, 42, true);
+    playChime(0, true);
+    triggerCuddle(true);
+    setTimeout(refreshPolaroid, 120);
+  }
+
+  lightUpBtn.addEventListener('click', lightUpTree);
+
+  topStar.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!scene.classList.contains('lit')) {
+      lightUpTree();
+      return;
+    }
+    const nextIdx = (THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length;
+    currentTheme = THEME_ORDER[nextIdx];
+    applyLightColors();
+    const r = topStar.getBoundingClientRect();
+    spawnStarburst(r.left + r.width / 2, r.top + r.height / 2, 24, true);
+    playChime(nextIdx * 2, false);
+    showWhisper(`树灯已切换为「${THEME_NAMES[currentTheme]}」✨`);
+    if (scene.classList.contains('answered')) refreshPolaroid();
+  });
+
+  $('backDiyBtn').addEventListener('click', () => {
+    scene.classList.remove('lit', 'answered');
+    lead.innerHTML = '继续微调你的专属圣诞树，装扮好再点亮就能生成新版拍立得哦';
+    syncProgressiveLights();
+  });
+
+  let cuddleTimer = null;
+  function triggerCuddle(quiet = false) {
+    treeZone.classList.remove('cuddling');
+    void treeZone.offsetWidth;
+    treeZone.classList.add('cuddling');
+    clearTimeout(cuddleTimer);
+    cuddleTimer = setTimeout(() => treeZone.classList.remove('cuddling'), 1250);
+    if (!quiet) {
+      maybeAutoMusic();
+      playChime(4);
+      const r = treeZone.getBoundingClientRect();
+      spawnStarburst(r.left + r.width * 0.5, r.bottom - r.height * 0.18, 16, false);
+      showWhisper('大猫咪 Rom 轻轻抱住了小老鼠 Jerry：圣诞快乐呀 ❤️');
+    }
+  }
+  $('romChar').addEventListener('click', e => { e.stopPropagation(); triggerCuddle(false); });
+  $('jerryChar').addEventListener('click', e => { e.stopPropagation(); triggerCuddle(false); });
+
+  function openLetter() {
+    maybeAutoMusic();
+    if (!scene.classList.contains('lit')) {
+      lightUpTree();
+      return;
+    }
+    if (letterDialog.showModal) letterDialog.showModal();
+    else letterDialog.setAttribute('open', '');
+  }
+  function closeLetter() {
+    if (letterDialog.close) letterDialog.close();
+    else letterDialog.removeAttribute('open');
+  }
+  $('giftBtn').addEventListener('click', e => { e.stopPropagation(); openLetter(); });
+  $('openGiftBtn').addEventListener('click', openLetter);
+  $('reReadBtn').addEventListener('click', openLetter);
+  $('letterClose').addEventListener('click', closeLetter);
+  letterDialog.addEventListener('click', e => { if (e.target === letterDialog) closeLetter(); });
+
+  function acceptGift(sweet) {
+    closeLetter();
+    scene.classList.add('lit', 'answered');
+    lead.innerHTML = sweet
+      ? '那大猫咪 <strong>Rom</strong> 可就不客气了，整个冬天都要黏着小老鼠 <strong>Jerry</strong> 啦 ❤️'
+      : '礼盒已签收，<strong>圣诞许愿券</strong>和<strong>专属圣诞树拍立得</strong>都归曼宝啦 ✨';
+    const r = topStar.getBoundingClientRect();
+    spawnStarburst(r.left + r.width / 2, r.top + r.height / 2, 48, true);
+    setTimeout(() => spawnStarburst(sw * 0.24, sh * 0.30, 26, false), 220);
+    setTimeout(() => spawnStarburst(sw * 0.76, sh * 0.30, 26, false), 420);
+    playChime(0, true);
+    triggerCuddle(true);
+    refreshPolaroid();
+  }
+  $('ansSoft').addEventListener('click', () => acceptGift(false));
+  $('ansSweet').addEventListener('click', () => acceptGift(true));
+
+  // Tap night sky for gentle stardust
+  scene.addEventListener('click', e => {
+    if (letterDialog.open || keepsakeModal.open) return;
+    if (e.target.closest('button,a,.diy-panel,.char,.orn,.k-card')) return;
+    spawnStarburst(e.clientX, e.clientY, 18, false);
+  });
+
+  /* =========================================================
+     7. Real-Time HD Polaroid Synthesis (900x1140 PNG)
+     ========================================================= */
+  let polaroidDataUrl = '';
+  let polaroidBlob = null;
+  let couponBlob = null;
+  let activeKeepsake = 'polaroid';
+
+  const bgTallImg = new Image();
+  bgTallImg.addEventListener('load', () => {
+    if (scene.classList.contains('lit')) refreshPolaroid();
+  }, { once: true });
+  bgTallImg.src = 'assets/bg-tall.webp';
+
+  function refreshPolaroid() {
+    const W = 900, H = 1140;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+
+    // 1. Warm Polaroid paper frame
+    c.fillStyle = '#fffaf0';
+    rrect(c, 0, 0, W, H, 28); c.fill();
+    c.strokeStyle = 'rgba(218,186,162,.45)';
+    c.lineWidth = 4;
+    c.stroke();
+
+    // 2. Inner photo viewport
+    const px = 44, py = 44, pw = W - 88, ph = 852;
+    c.save();
+    rrect(c, px, py, pw, ph, 16); c.clip();
+
+    // Sky backdrop
+    const grad = c.createLinearGradient(0, py, 0, py + ph);
+    grad.addColorStop(0, '#1e1c52');
+    grad.addColorStop(0.58, '#664a8a');
+    grad.addColorStop(1, '#e8b6a8');
+    c.fillStyle = grad;
+    c.fillRect(px, py, pw, ph);
+
+    if (bgTallImg.complete && bgTallImg.naturalWidth) {
+      const scale = Math.max(pw / bgTallImg.naturalWidth, ph / bgTallImg.naturalHeight);
+      const dw = bgTallImg.naturalWidth * scale;
+      const dh = bgTallImg.naturalHeight * scale;
+      c.drawImage(bgTallImg, px + (pw - dw) / 2, py + ph - dh, dw, dh);
+    }
+
+    // Soft tree aura glow
+    const pal = LIGHT_THEMES[currentTheme];
+    const aura = c.createRadialGradient(W / 2, py + ph * 0.50, 30, W / 2, py + ph * 0.50, 360);
+    aura.addColorStop(0, pal[0] + '66');
+    aura.addColorStop(0.5, pal[1] + '22');
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = aura;
+    c.fillRect(px, py, pw, ph);
+
+    // Gentle snow & bokeh inside photo
+    for (let i = 0; i < 64; i++) {
+      const sx = px + ((i * 137.5) % pw);
+      const sy = py + ((i * 93.7) % (ph * 0.85));
+      const sr = 1.6 + (i % 4) * 0.9;
+      c.fillStyle = i % 3 === 0 ? 'rgba(255,234,174,.78)' : 'rgba(255,252,255,.72)';
+      c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fill();
+    }
+
+    // Tree placement inside Polaroid photo
+    const treeImg = $('treeImg');
+    const tw = 490, th = tw * (1012 / 730); // 490 x 679
+    const tx = (W - tw) / 2;
+    const ty = py + ph - th - 36;
+    if (treeImg.complete && treeImg.naturalWidth) {
+      c.save();
+      c.shadowColor = 'rgba(12,8,36,.42)';
+      c.shadowBlur = 24;
+      c.shadowOffsetY = 10;
+      c.drawImage(treeImg, tx, ty, tw, th);
+      c.restore();
+    }
+
+    // Glowing string lights in selected theme
+    c.save();
+    GARLANDS.forEach(g => {
+      g.bulbs.forEach(([bx, by], bi) => {
+        const gx = tx + (bx / 100) * tw;
+        const gy = ty + (by / 138) * th;
+        const col = pal[(bi + 1) % pal.length];
+        const bg = c.createRadialGradient(gx, gy, 1, gx, gy, 18);
+        bg.addColorStop(0, '#ffffff');
+        bg.addColorStop(0.35, col);
+        bg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = bg;
+        c.beginPath(); c.arc(gx, gy, 18, 0, Math.PI * 2); c.fill();
+      });
+    });
+    c.restore();
+
+    // Every single ornament Manbao placed!
+    placed.forEach(item => {
+      const spec = ORNAMENT_TYPES.find(t => t.id === item.typeId);
+      if (!spec) return;
+      const ox = tx + (item.xPct / 100) * tw;
+      const oy = ty + (item.yPct / 100) * th;
+      c.save();
+      c.translate(ox, oy);
+      c.shadowColor = 'rgba(16,10,38,.45)';
+      c.shadowBlur = 8;
+      c.shadowOffsetY = 3;
+      spec.draw(c, 33);
+      c.restore();
+    });
+
+    // Glowing top star
+    const stx = W / 2, sty = ty + 6;
+    c.save();
+    const sg = c.createRadialGradient(stx, sty, 4, stx, sty, 76);
+    sg.addColorStop(0, 'rgba(255,252,224,.95)');
+    sg.addColorStop(0.4, 'rgba(255,214,112,.45)');
+    sg.addColorStop(1, 'rgba(255,214,112,0)');
+    c.fillStyle = sg;
+    c.beginPath(); c.arc(stx, sty, 76, 0, Math.PI * 2); c.fill();
+
+    c.translate(stx, sty);
+    c.fillStyle = '#ffe28a'; c.strokeStyle = '#fff9df'; c.lineWidth = 3;
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = i % 2 === 0 ? 36 : 16;
+      const ang = -Math.PI / 2 + (Math.PI * i) / 5;
+      if (i === 0) c.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      else c.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+    }
+    c.closePath(); c.fill(); c.stroke();
+    c.restore();
+
+    // Rom, Jerry & Gift Box at base
+    const romImg = $('romImg'), jerryImg = $('jerryImg'), giftImg = $('giftImg');
+    c.save();
+    c.shadowColor = 'rgba(14,8,38,.45)'; c.shadowBlur = 18; c.shadowOffsetY = 8;
+    if (romImg.complete && romImg.naturalWidth) {
+      const rw = 215, rh = rw * (romImg.naturalHeight / romImg.naturalWidth);
+      c.drawImage(romImg, px + 32, py + ph - rh - 18, rw, rh);
+    }
+    if (jerryImg.complete && jerryImg.naturalWidth) {
+      const jw = 200, jh = jw * (jerryImg.naturalHeight / jerryImg.naturalWidth);
+      c.drawImage(jerryImg, px + pw - jw - 32, py + ph - jh - 18, jw, jh);
+    }
+    if (giftImg.complete && giftImg.naturalWidth) {
+      const gw = 136, gh = gw * (giftImg.naturalHeight / giftImg.naturalWidth);
+      c.drawImage(giftImg, (W - gw) / 2, py + ph - gh - 14, gw, gh);
+    }
+    c.restore();
+
+    // Soft top date badge inside photo
+    c.fillStyle = 'rgba(255,244,218,.9)';
+    c.font = '600 22px "PingFang SC",sans-serif';
+    c.textAlign = 'center';
+    c.fillText('— ✦ 2026.12.25 ✦ —', W / 2, py + 48);
+
+    c.restore(); // end photo clip
+
+    // 3. Polaroid bottom caption area
+    c.fillStyle = '#7e233d';
+    c.font = '700 40px "Kaiti SC","STKaiti","Songti SC","PingFang SC",serif';
+    c.textAlign = 'left';
+    c.fillText('圣诞快乐 曼宝 ❤️', 56, 982);
+
+    c.fillStyle = '#9a5163';
+    c.font = '500 24px "Kaiti SC","STKaiti","PingFang SC",serif';
+    c.fillText('猫咪 Rom × 老鼠 Jerry · 邱先生与曼宝的圣诞夜', 56, 1034);
+
+    c.fillStyle = '#b97b86';
+    c.font = '500 20px "PingFang SC",sans-serif';
+    c.fillText(`共挂了 ${placed.length} 颗专属挂件 · ${THEME_NAMES[currentTheme]}`, 56, 1076);
+
+    // Cute circular wax-like stamp on bottom-right
+    c.save();
+    c.translate(W - 118, 1018);
+    c.rotate(-0.14);
+    c.strokeStyle = 'rgba(182,62,88,.72)';
+    c.lineWidth = 3;
+    c.beginPath(); c.arc(0, 0, 52, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([5, 4]);
+    c.beginPath(); c.arc(0, 0, 44, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    c.fillStyle = 'rgba(182,62,88,.85)';
+    c.font = '700 20px "Kaiti SC","STKaiti","PingFang SC",serif';
+    c.textAlign = 'center';
+    c.fillText('圣诞快乐', 0, 0);
+    c.font = '600 14px "PingFang SC",sans-serif';
+    c.fillText('2026.12.25', 0, 22);
+    c.restore();
+
+    polaroidDataUrl = cv.toDataURL('image/png');
+    $('polaroidThumb').src = polaroidDataUrl;
+    if (cv.toBlob) cv.toBlob(b => { polaroidBlob = b; }, 'image/png');
+    if (keepsakeModal.open && activeKeepsake === 'polaroid') {
+      $('kPreviewImg').src = polaroidDataUrl;
+      $('kDownloadLink').href = polaroidDataUrl;
+    }
+  }
+
+  function preloadCouponBlob() {
+    if (couponBlob) return;
+    const src = $('couponThumb').getAttribute('src');
+    if (!src) return;
+    fetch(src).then(r => r.ok ? r.blob() : null).then(b => { if (b) couponBlob = b; }).catch(() => {});
+  }
+
+  function showKeepsakeTab(kind) {
+    activeKeepsake = kind;
+    $('tabPolaroid').classList.toggle('active', kind === 'polaroid');
+    $('tabCoupon').classList.toggle('active', kind === 'coupon');
+    const img = $('kPreviewImg');
+    const link = $('kDownloadLink');
+    const tip = $('kModalTip');
+
+    if (kind === 'polaroid') {
+      if (!polaroidDataUrl) refreshPolaroid();
+      img.src = polaroidDataUrl;
+      link.href = polaroidDataUrl;
+      link.download = '曼宝的专属圣诞树拍立得.png';
+      tip.textContent = isWeChat || isIOS
+        ? '长按上方拍立得即可保存到相册，珍藏你亲手装扮的圣诞树 📸'
+        : '点击下方保存高清拍立得，或右键另存为图片 📸';
+    } else {
+      const couponSrc = $('couponThumb').currentSrc || $('couponThumb').src;
+      img.src = couponSrc;
+      link.href = couponSrc;
+      link.download = '曼宝的圣诞许愿券.png';
+      tip.textContent = isWeChat || isIOS
+        ? '长按上方许愿券保存到相册，发给邱先生随时兑现任意心愿 ✨'
+        : '点击下方保存高清许愿券，随时找邱先生兑现 ✨';
+      preloadCouponBlob();
+    }
+  }
+
+  function openKeepsakeModal(kind) {
+    showKeepsakeTab(kind);
+    if (keepsakeModal.showModal) keepsakeModal.showModal();
+    else keepsakeModal.setAttribute('open', '');
+  }
+  function closeKeepsakeModal() {
+    if (keepsakeModal.close) keepsakeModal.close();
+    else keepsakeModal.removeAttribute('open');
+  }
+
+  $('openPolaroidBtn').addEventListener('click', () => openKeepsakeModal('polaroid'));
+  $('openCouponBtn').addEventListener('click', () => openKeepsakeModal('coupon'));
+  $('tabPolaroid').addEventListener('click', () => showKeepsakeTab('polaroid'));
+  $('tabCoupon').addEventListener('click', () => showKeepsakeTab('coupon'));
+  $('kModalClose').addEventListener('click', closeKeepsakeModal);
+  keepsakeModal.addEventListener('click', e => { if (e.target === keepsakeModal) closeKeepsakeModal(); });
+
+  $('kDownloadLink').addEventListener('click', e => {
+    if (isWeChat) {
+      e.preventDefault();
+      showWhisper('在微信里直接长按上方图片就能高清存相册哦 ✨');
+      return;
+    }
+    if (isIOS && navigator.share && navigator.canShare) {
+      const blob = activeKeepsake === 'polaroid' ? polaroidBlob : couponBlob;
+      const fname = activeKeepsake === 'polaroid' ? '曼宝的专属圣诞树拍立得.png' : '曼宝的圣诞许愿券.png';
+      if (blob) {
+        try {
+          const file = new File([blob], fname, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            e.preventDefault();
+            navigator.share({ files: [file], title: fname.replace('.png', '') }).catch(() => {});
+          }
+        } catch {}
+      }
+    }
+  });
+
+  /* =========================================================
+     8. Init
+     ========================================================= */
+  buildLights();
+  buildTray();
+  initSnow();
+  window.addEventListener('resize', initSnow);
+  requestAnimationFrame(snowLoop);
+
+  // Give a warm starter ornament of cheese + fish so the tree already feels inviting
+  addOrnament('cheese', 43, 38, true);
+  addOrnament('fish', 58, 52, true);
+})();
+</script>
+</body>
+</html>
