@@ -261,17 +261,17 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
   transition:transform .38s cubic-bezier(.34,1.56,.64,1);
 }
 .char img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(12,8,34,.52))}
-.char-rom{
-  left:-18%;width:41%;
+.char-jerry{
+  left:-18%;width:39%;
   animation:plushFloat 4.2s ease-in-out infinite;
 }
-.char-jerry{
-  right:-18%;width:38%;
+.char-rom{
+  right:-18%;width:40%;
   animation:plushFloat 4.2s ease-in-out -2.1s infinite;
 }
 @keyframes plushFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.tree-zone.cuddling .char-rom{transform:translate(16%,-6px) rotate(6deg) scale(1.05)}
-.tree-zone.cuddling .char-jerry{transform:translate(-16%,-6px) rotate(-6deg) scale(1.05)}
+.tree-zone.cuddling .char-jerry{transform:translate(16%,-6px) rotate(6deg) scale(1.05)}
+.tree-zone.cuddling .char-rom{transform:translate(-16%,-6px) rotate(-6deg) scale(1.05)}
 
 .char-tag{
   position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
@@ -611,8 +611,8 @@ dialog::backdrop{
 }
 @media(min-width:760px){
   .tree-zone{max-height:560px}
-  .char-rom{left:-22%;width:40%}
-  .char-jerry{right:-22%;width:37%}
+  .char-jerry{left:-22%;width:39%}
+  .char-rom{right:-22%;width:40%}
 }
 </style>
 </head>
@@ -679,14 +679,14 @@ dialog::backdrop{
 
       <div id="cuddleHearts" class="cuddle-hearts" aria-hidden="true">❤️ ✨ ❤️</div>
 
+      <div id="jerryChar" class="char char-jerry" role="button" tabindex="0" aria-label="和老鼠 Jerry 贴贴">
+        <img id="jerryImg" src="assets/jerry.webp" alt="圣诞装老鼠 Jerry">
+        <span class="char-tag">老鼠 Jerry</span>
+      </div>
+
       <div id="romChar" class="char char-rom" role="button" tabindex="0" aria-label="和猫咪 Rom 贴贴">
         <img id="romImg" src="assets/rom.webp" alt="圣诞装猫咪 Rom">
         <span class="char-tag">猫咪 Rom</span>
-      </div>
-
-      <div id="jerryChar" class="char char-jerry" role="button" tabindex="0" aria-label="和小老鼠 Jerry 贴贴">
-        <img id="jerryImg" src="assets/jerry.webp" alt="圣诞装老鼠 Jerry">
-        <span class="char-tag">老鼠 Jerry</span>
       </div>
 
       <button id="giftBtn" class="gift-btn" type="button" aria-label="拆开树下圣诞礼盒">
@@ -753,29 +753,29 @@ dialog::backdrop{
     </button>
     <div class="letter-head">
       <div>
-        <div class="letter-to">亲爱的曼宝（小老鼠 Jerry）：</div>
+        <div class="letter-to">亲爱的曼宝（小猫咪 Rom）：</div>
         <div class="letter-date">2026.12.25 · 圣诞夜专递</div>
       </div>
       <div class="stamp-wrap">
-        <img src="assets/stamp.webp" loading="lazy" alt="Rom 和 Jerry 圣诞邮票">
+        <img src="assets/stamp.webp" loading="lazy" alt="Jerry 和 Rom 圣诞邮票">
         <div class="postmark">12.25<br>圣诞快乐</div>
       </div>
     </div>
     <div class="letter-body">
-      <p>圣诞快乐呀！今年冬天，想送你一棵只属于你的圣诞树——你刚刚亲手挂上的每一颗小奶酪、小鱼干和暖灯，都是这个冬夜最甜的风景。</p>
-      <p>平时总爱斗嘴打闹的猫咪 Rom 和小老鼠 Jerry，到了圣诞夜也要安安静静挨在一起，把一整年的偏爱、温柔和好运都系进红丝带里送给你。</p>
-      <p>树下还藏了一张<strong>圣诞许愿券</strong>和一张<strong>刚刚拍下的圣诞树拍立得</strong>，许愿券随时找邱先生兑现——只要是曼宝想要的，大猫咪 Rom 都会认认真真帮你实现。</p>
+      <p>圣诞快乐呀！今年冬天，想送你一棵只属于你的圣诞树——你刚刚亲手挂上的每一颗小鱼干、小奶酪和暖灯，都是这个冬夜最甜的风景。</p>
+      <p>平时总爱斗嘴打闹的小老鼠 Jerry 和小猫咪 Rom，到了圣诞夜也要安安静静挨在一起，把一整年的偏爱、温柔和好运都系进红丝带里送给你。</p>
+      <p>树下还藏了一张<strong>圣诞许愿券</strong>和一张<strong>刚刚拍下的圣诞树拍立得</strong>，许愿券随时找邱先生兑现——只要是曼宝想要的，小老鼠 Jerry 都会认认真真帮你实现。</p>
     </div>
     <div class="letter-ps">
       P.S. 悄悄预告一下：6 天后的 12 月 31 日，还有一封跨年邀请函会准时寄到你手里哦，记得留好 2027 第一秒的拥抱 ❄️
     </div>
     <div class="letter-sign">
       一直偏爱你的 邱先生
-      <small>（你的大猫咪 Rom 🐱）</small>
+      <small>（你的小老鼠 Jerry 🐭）</small>
     </div>
     <div class="letter-actions">
       <button id="ansSoft" class="ans-btn ans-soft" type="button">收下圣诞礼物</button>
-      <button id="ansSweet" class="ans-btn ans-sweet" type="button">连 Rom 一起收下 ❤️</button>
+      <button id="ansSweet" class="ans-btn ans-sweet" type="button">连 Jerry 一起收下 ❤️</button>
     </div>
   </div>
 </dialog>
@@ -954,10 +954,10 @@ dialog::backdrop{
   ];
 
   const WHISPERS = [
-    '大猫咪 Rom 宣布：今晚所有的好运都归小老鼠 Jerry ✨',
-    '这颗小奶酪留给最甜的曼宝，不许偷偷饿肚子 🧀',
-    '平时爱拌嘴，但圣诞夜 Rom 只想把 Jerry 捂得暖暖的 ❤️',
-    '挂一颗小鱼干，换曼宝今年冬天每天都笑眼弯弯 🐟',
+    '小老鼠 Jerry 宣布：今晚所有的好运都归小猫咪 Rom ✨',
+    '这颗小鱼干留给最甜的曼宝，不许偷偷饿肚子 🐟',
+    '平时爱拌嘴，但圣诞夜 Jerry 只想把 Rom 捂得暖暖的 ❤️',
+    '挂一颗小奶酪，换曼宝今年冬天每天都笑眼弯弯 🧀',
     '下雪天最浪漫的事，是和你一起装扮一棵只属于我们的树 ❄️',
     '悄悄记在圣诞袜里：6 天后还有 2027 跨年的第一个拥抱 💌',
     '不管怎么摆都好看，因为是曼宝亲手装扮的圣诞树呀 🎀',
@@ -1593,7 +1593,7 @@ dialog::backdrop{
       playChime(4);
       const r = treeZone.getBoundingClientRect();
       spawnStarburst(r.left + r.width * 0.5, r.bottom - r.height * 0.18, 16, false);
-      showWhisper('大猫咪 Rom 轻轻抱住了小老鼠 Jerry：圣诞快乐呀 ❤️');
+      showWhisper('小老鼠 Jerry 轻轻抱住了小猫咪 Rom：圣诞快乐呀 ❤️');
     }
   }
   $('romChar').addEventListener('click', e => { e.stopPropagation(); triggerCuddle(false); });
@@ -1622,7 +1622,7 @@ dialog::backdrop{
     closeLetter();
     scene.classList.add('lit', 'answered');
     lead.innerHTML = sweet
-      ? '那大猫咪 <strong>Rom</strong> 可就不客气了，整个冬天都要黏着小老鼠 <strong>Jerry</strong> 啦 ❤️'
+      ? '那小老鼠 <strong>Jerry</strong> 可就不客气了，整个冬天都要黏着小猫咪 <strong>Rom</strong> 啦 ❤️'
       : '礼盒已签收，<strong>圣诞许愿券</strong>和<strong>专属圣诞树拍立得</strong>都归曼宝啦 ✨';
     const r = topStar.getBoundingClientRect();
     spawnStarburst(r.left + r.width / 2, r.top + r.height / 2, 48, true);
@@ -1775,17 +1775,17 @@ dialog::backdrop{
     c.closePath(); c.fill(); c.stroke();
     c.restore();
 
-    // Rom, Jerry & Gift Box at base
+    // Jerry (left), Rom (right) & Gift Box (center) at base
     const romImg = $('romImg'), jerryImg = $('jerryImg'), giftImg = $('giftImg');
     c.save();
     c.shadowColor = 'rgba(14,8,38,.45)'; c.shadowBlur = 18; c.shadowOffsetY = 8;
-    if (romImg.complete && romImg.naturalWidth) {
-      const rw = 215, rh = rw * (romImg.naturalHeight / romImg.naturalWidth);
-      c.drawImage(romImg, px + 32, py + ph - rh - 18, rw, rh);
-    }
     if (jerryImg.complete && jerryImg.naturalWidth) {
-      const jw = 200, jh = jw * (jerryImg.naturalHeight / jerryImg.naturalWidth);
-      c.drawImage(jerryImg, px + pw - jw - 32, py + ph - jh - 18, jw, jh);
+      const jw = 205, jh = jw * (jerryImg.naturalHeight / jerryImg.naturalWidth);
+      c.drawImage(jerryImg, px + 26, py + ph - jh - 18, jw, jh);
+    }
+    if (romImg.complete && romImg.naturalWidth) {
+      const rw = 212, rh = rw * (romImg.naturalHeight / romImg.naturalWidth);
+      c.drawImage(romImg, px + pw - rw - 26, py + ph - rh - 18, rw, rh);
     }
     if (giftImg.complete && giftImg.naturalWidth) {
       const gw = 136, gh = gw * (giftImg.naturalHeight / giftImg.naturalWidth);
@@ -1809,7 +1809,7 @@ dialog::backdrop{
 
     c.fillStyle = '#9a5163';
     c.font = '500 24px "Kaiti SC","STKaiti","PingFang SC",serif';
-    c.fillText('猫咪 Rom × 老鼠 Jerry · 邱先生与曼宝的圣诞夜', 56, 1034);
+    c.fillText('老鼠 Jerry × 猫咪 Rom · 邱先生与曼宝的圣诞夜', 56, 1034);
 
     c.fillStyle = '#b97b86';
     c.font = '500 20px "PingFang SC",sans-serif';
